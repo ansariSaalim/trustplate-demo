@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="description" content="Clickable phone preview of the TrustPlate app. Sample data only.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="TrustPlate: phone app preview">
+<meta property="og:title" content="TrustPlate by Zestro System: phone app preview">
 <meta property="og:description" content="Clickable phone preview of the TrustPlate app. Sample data only.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbfcfb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrustPlate Demo</title>
+<title>TrustPlate by Zestro System · phone preview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap">
@@ -174,7 +174,7 @@ function render() {
     ? '<button class="go" data-a="' + act({ type: 'guide', step: 0 }) + '">Start the guided tour</button>'
     : '<div class="go-row"><button class="go" data-a="' + act({ type: 'guide', step: Math.min(g + 1, state.steps.length - 1) }) + '">Next step</button><button class="end" data-a="' + act({ type: 'guideEnd' }) + '">End tour</button></div>';
   side.innerHTML =
-    '<div class="brand"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/></svg></span><div><b>Trust<span>Plate</span></b><small>Phone app preview · sample data</small></div></div>' +
+    '<div class="brand"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/></svg></span><div><b>Trust<span>Plate</span></b><small>by Zestro System · phone preview, sample data</small></div></div>' +
     '<p class="lead">The TrustPlate app at phone size: the same app as the <a href="' + esc(WEB_LINK) + '" target="_blank" rel="noopener">web version</a>. The guided tour walks through every screen with Next and Back, inside the phone.</p>' +
     '<section class="box"><h2 class="box-h">Guided tour' + (g === null ? '' : ' <span class="tag">Step ' + (g + 1) + ' of ' + state.steps.length + '</span>') + '</h2>' + tour + '</section>' +
     '<section class="box"><h2 class="box-h">View as <span class="tag">Demo only</span></h2><div class="seg" role="group" aria-label="View as (demo only)">' + roles + '</div>' +

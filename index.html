@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="description" content="Clickable prototype of TrustPlate. Find restaurants that match how you eat, each with a trust level and proof. Sample data only.">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="TrustPlate: find halal, Jain, pure veg and vegan food you can trust">
+<meta property="og:title" content="TrustPlate by Zestro System: find halal, Jain, pure veg and vegan food you can trust">
 <meta property="og:description" content="Clickable prototype of TrustPlate. Find restaurants that match how you eat, each with a trust level and proof. Sample data only.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbfcfb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TrustPlate Web App</title>
+<title>TrustPlate by Zestro System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap">
@@ -1196,6 +1196,16 @@ h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: te
 .tpill, .ptag { font-weight: 600; } .ptag { border-radius: 999px; padding: 4px 10px; }
 .pcard, .pblock, .card, .side-card, .post, .listcard { border-color: var(--line); }
 .pcard { border-radius: 24px; }
+
+/* brand line */
+.logo-t { display: grid; line-height: 1.1; text-align: left; }
+.logo-by { font-size: 11.5px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 2px; }
+.logo small { align-self: center; margin: 0; }
+.hero-brand { display: none; align-items: center; gap: 10px; margin-bottom: 14px; }
+.hero-brand b { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; } .hero-brand .logo-mark { width: 34px; height: 34px; }
+.hero-brand .tp { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (max-width: 860px) { .hero-brand { display: flex; } }
+.footer b { font-weight: 600; color: var(--ink); }
 
 /* home */
 .hero { background: none; color: var(--ink); max-width: 1260px; margin: 18px auto 0; padding-inline: var(--gutter); overflow: visible; }
@@ -2388,7 +2398,7 @@ function DemoBar({ s, d, onGuide, onTour, onReset }) {
 
 function Logo({ d, sub, cls }) {
   return html`<button className=${'logo ' + (cls || '')} onClick=${() => d({ type: 'go', role: 'diner', screen: 'explore' })} aria-label="TrustPlate home">
-    <span className="logo-mark">${I('shield')}</span><span>Trust<span className="tp">Plate</span></span>${sub ? html`<small>${sub}</small>` : null}
+    <span className="logo-mark">${I('shield')}</span><span className="logo-t"><span>Trust<span className="tp">Plate</span></span><span className="logo-by">by Zestro System</span></span>${sub ? html`<small>${sub}</small>` : null}
   </button>`;
 }
 
@@ -2513,6 +2523,7 @@ function Explore({ s, d }) {
       <div className="container hero-inner">
         <div>
           <p className="eyebrow">${city.home}, ${s.city}</p>
+          <div className="hero-brand"><span className="logo-mark">${I('shield')}</span><span className="logo-t"><b>Trust<span className="tp">Plate</span></b><span className="logo-by">by Zestro System</span></span></div>
           <h1>Eat out without <em>having to ask.</em></h1>
           <p>Restaurants that match how you eat, each with a trust level and proof you can check: certificates, our visits and real check-in reviews.</p>
           <${YourView} s=${s} d=${d} tone="onbrand" />
@@ -3261,7 +3272,7 @@ function Onboard({ s, d }) {
   const toggle = (id) => setPrefs((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id]));
   return html`<div className="onbw">
     <div className="onbw-hero">
-      <p className="eyebrow">Welcome to TrustPlate</p>
+      <p className="eyebrow">TrustPlate by Zestro System</p>
       <h1>Eat out without <em>having to ask.</em></h1>
       <p>Places near you that match how you eat, with proof you can check.</p>
       <span className="float f1 dishbg d-thali" aria-hidden="true">${Dish('thali')}</span>
@@ -3293,7 +3304,7 @@ function MobileTabs({ s, d }) {
 
 function Footer({ d }) {
   return html`<footer className="footer"><div className="container footer-inner">
-    <span>TrustPlate demo · every restaurant, certificate and review here is sample data. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
+    <span><b>TrustPlate by Zestro System.</b> Demo: every restaurant, certificate and review here is sample data. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
     <div className="footer-links">
       <button onClick=${() => d({ type: 'go', screen: 'add' })}>Add a place</button>
       <button onClick=${() => d({ type: 'role', role: 'owner' })}>For restaurants</button>

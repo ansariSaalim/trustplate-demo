@@ -1,4 +1,4 @@
-# TrustPlate demo
+# TrustPlate by Zestro System (demo)
 
 A clickable prototype of TrustPlate. It helps people find restaurants that match how they eat (halal, Jain, pure veg or vegan), and shows each one with a clear trust level: Certified, Checked by us, Owner-declared or Community.
 
