@@ -1242,6 +1242,20 @@ h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: te
 .ladder-steps li i { background: color-mix(in srgb, var(--lv-i) 18%, transparent); } .ladder-steps li.on i { background: var(--lv-i); }
 .ladder-h b { font-weight: 600; }
 
+/* the opening question fits one phone screen, without a stray outline */
+.sheet:focus, .sheet:focus-visible, .tour:focus-visible { outline: none; }
+@media (max-width: 480px) {
+  .sheet:has(.prefcards.compact) { max-height: 94%; padding-inline: 16px; padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+  .sheet:has(.prefcards.compact) .sbody { gap: 10px; }
+  .sheet:has(.prefcards.compact) .grab { margin-bottom: 8px; }
+  .sheet .pref-groups { gap: 10px; } .sheet .pref-group { gap: 6px; }
+  .prefcards.compact { gap: 8px; }
+  .prefcards.compact .pc { padding: 9px; border-radius: 18px; border-width: 1.5px; }
+  .prefcards.compact .pc-img { height: 46px; margin-bottom: 4px; }
+  .prefcards.compact .pc b { font-size: 15.5px; } .prefcards.compact .pc small { line-height: 1.25; }
+  .prefcards.compact .pc .tick { width: 24px; height: 24px; }
+}
+
 /* big page headers */
 .support-hero, .owner-band, .onbw-hero { background: var(--mint-panel); color: var(--ink); }
 .support-hero p, .onbw-hero p { color: var(--muted); opacity: 1; } .support-hero .eyebrow, .onbw-hero .eyebrow, .owner-band .eyebrow { color: var(--brand); opacity: 1; }
@@ -1467,11 +1481,11 @@ const PREFS = [
   { id: 'jain', label: 'Jain', dish: 'thali', group: 'veg' },
   { id: 'vegan', label: 'Vegan', dish: 'bowl', group: 'veg' },
   { id: 'halal', label: 'Halal', dish: 'biryani', group: 'nonveg' },
-  { id: 'jhatka', label: 'Jhatka', dish: 'kebab', group: 'nonveg' },
+  { id: 'jhatka', label: 'Not halal', dish: 'kebab', group: 'nonveg' },
 ];
 const PREF_GROUPS = [['veg', 'Veg'], ['nonveg', 'Non-veg']];
-const PREF_LABEL = { halal: 'Halal', jhatka: 'Jhatka', jain: 'Jain', veg: 'Pure veg', vegan: 'Vegan' };
-const PREF_HINT = { halal: 'Certified, checked or declared halal', jhatka: 'Meat from jhatka (single-strike) slaughter', jain: 'No onion, garlic or root vegetables', veg: 'Vegetarian-only kitchens', vegan: 'No dairy, eggs or honey' };
+const PREF_LABEL = { halal: 'Halal', jhatka: 'Not halal', jain: 'Jain', veg: 'Pure veg', vegan: 'Vegan' };
+const PREF_HINT = { halal: 'Serves halal meat', jhatka: 'Jhatka and other meat', jain: 'No onion, garlic or root vegetables', veg: 'Vegetarian-only kitchens', vegan: 'No dairy, eggs or honey' };
 // Filters appear only where they mean something: pork only for halal; alcohol for halal, jhatka and Jain.
 const showPork = (prefs) => prefs.includes('halal');
 const showAlcohol = (prefs) => prefs.some((p) => p === 'halal' || p === 'jhatka' || p === 'jain');
@@ -3820,10 +3834,10 @@ function AdminPage({ s, d }) {
 const PLACE_NOOR = { type: 'go', role: 'diner', screen: 'place', placeId: 'auto' };
 const GUIDE = [
   { c: 'Welcome', t: 'Welcome to TrustPlate', b: 'A two-minute walk through the app, one screen at a time. Everything here is sample data. Use Next and Back, or tap around: the guide waits for you.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
-  { c: 'Diner', t: 'Choose your view', b: 'When the app opens it asks what you are looking for: veg (pure veg, Jain, vegan) or non-veg (halal, jhatka), one or more. We never ask your religion.', try: 'pick one or more, then save.', acts: [{ type: 'go', role: 'diner', screen: 'explore', sheet: { type: 'prefs', launch: true } }], target: ['.sheet .prefcards'] },
+  { c: 'Diner', t: 'Choose your view', b: 'When the app opens it asks what you are looking for: veg (pure veg, Jain, vegan) or non-veg (halal, not halal), one or more. We never ask your religion.', try: 'pick one or more, then save.', acts: [{ type: 'go', role: 'diner', screen: 'explore', sheet: { type: 'prefs', launch: true } }], target: ['.sheet .prefcards'] },
   { c: 'Diner', t: 'Your view stays fixed', b: 'It stays the same until you change it here or in your profile, so halal never mixes with other views by a stray tap.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.hero .yourview', '.mobile-prefs .yourview'] },
   { c: 'Diner', t: 'Most trusted first', b: 'Every card shows the trust level for your view: Certified, Checked by us, Owner-declared or Community. The most trusted come first, then the nearest.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.grid .pcard'] },
-  { c: 'Diner', t: 'Filters for your own standard', b: 'Filters follow your view: a pork filter appears only for halal, and an alcohol filter for halal, jhatka and Jain. Certified only, open now and top rated work for everyone.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.filters', '.results .chips'] },
+  { c: 'Diner', t: 'Filters for your own standard', b: 'Filters follow your view: a pork filter appears only for halal, and an alcohol filter for halal, not halal and Jain. Certified only, open now and top rated work for everyone.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.filters', '.results .chips'] },
   { c: 'Diner', t: 'See them on the map', b: 'The same places on a map. Pin colours show the trust level.', try: 'tap a pin.', acts: [{ type: 'go', role: 'diner', screen: 'map' }], target: ['.mapcanvas'] },
   { c: 'Diner', t: 'Check the proof', b: 'Each place shows why you can trust it: the certificate issuer, number and expiry, or what our team checked on its visit.', acts: [PLACE_NOOR], target: ['.trust-grid'] },
   { c: 'Diner', t: 'Plain food facts', b: 'Alcohol, pork, a separate halal kitchen, a veg-only kitchen. People decide by their own standard.', acts: [PLACE_NOOR], target: ['.facts'] },
