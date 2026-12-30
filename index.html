@@ -1681,6 +1681,9 @@ const REWARDS = [
 ];
 
 /* Public support: optional, never buys trust (sample numbers) */
+// Every feature is free. Support plans are optional and keep it running.
+// Ads and sponsored places are off at launch; set ADS to true to bring them back.
+const ADS = false;
 const SUPPORT_START = { raised: 9450, goal: 15000, supporters: 126, mine: null, adViews: 2431, adsToday: 0, stripHidden: false };
 const AD_DAILY_CAP = 5;
 const AD_RATE = 0.25; // rupees per rewarded ad view: an estimate, to replace with real AdMob numbers once live
@@ -1694,16 +1697,16 @@ const SPONSOR_OFFERS = {
 
 const TIERS = [
   { id: 'chai', name: 'Chai', amount: 49, perks: ['Supporter badge on your profile'] },
-  { id: 'paratha', name: 'Paratha', amount: 99, perks: ['Supporter badge', 'No sponsored cards'] },
-  { id: 'thali', name: 'Thali', amount: 199, perks: ['Supporter badge', 'No sponsored cards', 'Early access to new cities'], popular: true },
-  { id: 'patron', name: 'Patron', amount: 999, perks: ['Supporter badge', 'No sponsored cards', 'Early access to new cities', 'Invite to our yearly community food walk'] },
+  { id: 'paratha', name: 'Paratha', amount: 99, perks: ['Supporter badge', 'Your name on the supporters list'] },
+  { id: 'thali', name: 'Thali', amount: 199, perks: ['Supporter badge', 'Your name on the supporters list', 'Early access to new cities'], popular: true },
+  { id: 'patron', name: 'Patron', amount: 999, perks: ['Supporter badge', 'Your name on the supporters list', 'Early access to new cities', 'Invite to our yearly community food walk'] },
 ];
 const adFree = (mine) => !!(mine && mine.monthly && mine.amount >= 99);
 const ONE_TIME = [100, 500, 1000];
 const SPEND = [['Field visits and certificate checks', 40], ['Servers, maps and storage', 25], ['Moderation and safety', 20], ['Community food walks and events', 10], ['Payment fees', 5]];
 const PROMISES = [
   'Support never buys a trust level, a ranking or a badge for any restaurant.',
-  'Ads only when you choose to watch one, and never on trust details; alcohol, betting, dating, religion and politics ads are blocked.',
+  ...(ADS ? ['Ads only when you choose to watch one, and never on trust details; alcohol, betting, dating, religion and politics ads are blocked.'] : ['No ads and no sponsored places.']),
   'We publish what we receive and spend every quarter.',
   'Cancel a monthly plan anytime, in two taps.',
   'Always optional: every feature stays free.',
@@ -1926,7 +1929,7 @@ function initialState(useStored) {
     joined: st && Array.isArray(st.joined) ? st.joined : [], commTab: 'feed',
     support: { ...SUPPORT_START, mine: st && st.supportMine ? st.supportMine : null, stripHidden: !!(st && st.stripHidden) },
     sponsorAt: st && st.sponsorAt ? st.sponsorAt : 0,
-    sponsor: onboarded && !askOnOpen && !adFree(st && st.supportMine) && !(st && st.sponsorAt && Date.now() - st.sponsorAt < 864e5) ? 'auto' : null,
+    sponsor: ADS && onboarded && !askOnOpen && !adFree(st && st.supportMine) && !(st && st.sponsorAt && Date.now() - st.sponsorAt < 864e5) ? 'auto' : null,
     prefs: st && Array.isArray(st.prefs) && st.prefs.length ? st.prefs : ['veg'],
     strict: st && st.strict ? { noAlcohol: !!st.strict.noAlcohol, noPork: !!st.strict.noPork } : { noAlcohol: false, noPork: false },
     city: st && CITIES[st.city] ? st.city : 'Pune',
@@ -2030,7 +2033,7 @@ function reducer(s, a) {
     case 'support': return { ...s, sheet: null, sponsor: null, support: { ...s.support, raised: s.support.raised + a.amount, supporters: s.support.supporters + (s.support.mine ? 0 : 1), mine: { amount: a.amount, monthly: a.monthly, showName: a.showName } } };
     case 'adWatched': return { ...s, sponsorAt: Date.now(), support: { ...s.support, adViews: s.support.adViews + 1, adsToday: s.support.adsToday + 1 } };
     case 'hideStrip': return { ...s, support: { ...s.support, stripHidden: true } };
-    case 'sponsorShow': return { ...s, sponsor: 'auto', sheet: null };
+    case 'sponsorShow': return !ADS ? s : { ...s, sponsor: 'auto', sheet: null };
     case 'sponsorClose': return { ...s, sponsor: null, sponsorAt: Date.now() };
     case 'block': return { ...s, blocked: s.blocked.includes(a.author) ? s.blocked : [...s.blocked, a.author] };
     case 'unblock': return { ...s, blocked: s.blocked.filter((x) => x !== a.author) };
@@ -2539,7 +2542,7 @@ function Explore({ s, d }) {
           <p className="eyebrow">${city.home}, ${s.city}</p>
           <div className="hero-brand"><span className="logo-mark">${I('shield')}</span><span className="logo-t"><b>Trust<span className="tp">Plate</span></b><span className="logo-by">by Zestro System</span></span></div>
           <h1>Eat out without <em>having to ask.</em></h1>
-          <p>Restaurants that match how you eat, each with a trust level and proof you can check: certificates, our visits and real check-in reviews.</p>
+          <p>Restaurants that match how you eat, each with a trust level and proof you can check: certificates, our visits and real check-in reviews. Free for everyone.</p>
           <${YourView} s=${s} d=${d} tone="onbrand" />
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -3077,7 +3080,7 @@ function ContribCard({ s, d }) {
 /* ---------- Support ---------- */
 function Support({ s, d }) {
   const sp = s.support;
-  const adIncome = Math.round(sp.adViews * AD_RATE);
+  const adIncome = ADS ? Math.round(sp.adViews * AD_RATE) : 0;
   const total = sp.raised + adIncome;
   const pct = Math.min(100, Math.round((total / sp.goal) * 100));
   const rupees = (n) => '₹' + n.toLocaleString('en-IN');
@@ -3085,26 +3088,27 @@ function Support({ s, d }) {
     <section className="support-hero"><div className="container">
       <p className="eyebrow">Support TrustPlate</p>
       <h1>Keep food trust free for everyone.</h1>
-      <p>TrustPlate is free for diners, and restaurants list for free. We are not profitable yet, and we will never sell trust levels. Support from the people who use it pays for the servers, the maps and the visits that check kitchens.</p>
+      <p>TrustPlate is free for diners, and restaurants list for free. Support plans are optional. They keep it running: the servers, the maps and the visits that check kitchens.</p>
       <div className="goal">
         <div className="goal-top"><b>${rupees(total)}</b><span>of ${rupees(sp.goal)} this month · ${sp.supporters} supporters</span></div>
         <div className="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><i style=${{ width: pct + '%' }}></i></div>
-        <small>Includes about ${rupees(adIncome)} from ${sp.adViews.toLocaleString('en-IN')} support ad views. The goal covers this month's running costs. Sample numbers in this demo.</small>
+        <small>${ADS ? 'Includes about ' + rupees(adIncome) + ' from ' + sp.adViews.toLocaleString('en-IN') + ' support ad views. ' : ''}The goal covers this month's running costs. Sample numbers in this demo.</small>
       </div>
     </div></section>
     <div className="container page">
       ${sp.mine ? html`<div className="thanks">${I('heartFill')}<span><b>Thank you for supporting TrustPlate.</b> ${rupees(sp.mine.amount)}${sp.mine.monthly ? ' a month' : ' once'}. Your supporter badge is on your profile.</span></div>` : null}
-      <section className="card ad-card">
+      ${ADS ? html`<section className="card ad-card">
         <div className="ad-card-top"><span className="ss-ic">${I('play')}</span>
           <div><h2 className="card-h">Can't pay? Watch a short ad</h2>
           <p className="note">Free for you: one short ad, only when you choose, up to ${AD_DAILY_CAP} a day. ${sp.adViews.toLocaleString('en-IN')} views by supporters this month.</p></div></div>
         <button className="btn primary" onClick=${() => watchAd(s, d)}>${I('play')}Watch an ad to support</button>
-      </section>
+      </section>` : null}
 
-      <h2 className="sec-title">Support every month</h2>
+      <h2 className="sec-title">Choose a support plan</h2>
+      <p className="note">Optional. The app works the same with or without one.</p>
       <div className="support-tiers">
         ${TIERS.map((t) => html`<article key=${t.id} className=${'tier' + (t.popular ? ' popular' : '')}>
-          ${t.popular ? html`<span className="tier-tag">Most chosen</span>` : null}
+          ${t.popular ? html`<span className="tier-tag">Suggested</span>` : null}
           <b className="tier-name">${t.name}</b>
           <span className="tier-price">${rupees(t.amount)}<small>/month</small></span>
           <ul>${t.perks.map((p) => html`<li key=${p}>${I('check')}${p}</li>`)}</ul>
@@ -3149,10 +3153,9 @@ function watchAd(s, d) {
 function SupportStrip({ s, d, where }) {
   return html`<section className=${'support-strip ' + (where || 'top')} aria-label="Support TrustPlate">
     <span className="ss-ic">${I('heartFill')}</span>
-    <div className="ss-txt"><b>Free for everyone, built on public trust.</b><small>Support TrustPlate: watch one short ad, or give ₹49 a month.</small></div>
+    <div className="ss-txt"><b>Free for everyone. Help keep it running.</b><small>Support plans are optional, from ₹49 a month.</small></div>
     <div className="ss-actions">
-      <button className="btn sm outline" onClick=${() => watchAd(s, d)}>${I('play')}Watch an ad</button>
-      <button className="btn sm primary" onClick=${() => d({ type: 'go', screen: 'support' })}>Support</button>
+      <button className="btn sm primary" onClick=${() => d({ type: 'go', screen: 'support' })}>See support plans</button>
     </div>
     <button className="ss-x" onClick=${() => d({ type: 'hideStrip' })} aria-label="Hide this message">${I('x')}</button>
   </section>`;
@@ -3318,7 +3321,7 @@ function MobileTabs({ s, d }) {
 
 function Footer({ d }) {
   return html`<footer className="footer"><div className="container footer-inner">
-    <span><b>TrustPlate by Zestro System.</b> Demo: every restaurant, certificate and review here is sample data. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
+    <span><b>TrustPlate by Zestro System.</b> Free for diners and restaurants. Demo: every restaurant, certificate and review here is sample data. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
     <div className="footer-links">
       <button onClick=${() => d({ type: 'go', screen: 'add' })}>Add a place</button>
       <button onClick=${() => d({ type: 'role', role: 'owner' })}>For restaurants</button>
@@ -3698,7 +3701,7 @@ function OwnerForm({ s, d }) {
         <input id="o-cert" type="file" accept="image/*,.pdf" onChange=${(e) => set({ certFile: e.target.files && e.target.files[0] ? e.target.files[0].name : '' })} />
       </label>
       ${o.certFile ? null : html`<button className="btn outline" onClick=${() => set({ certFile: 'sample-halal-certificate.pdf' })}>${I('doc')}Use a sample certificate</button>`}
-      <label className="togglecard" htmlFor="o-visit"><span>Book a "Checked by us" visit<small>About ₹999 · free for founding restaurants</small></span><${Toggle} id="o-visit" label="Book a Checked by us visit" checked=${o.bookVisit} onChange=${() => set({ bookVisit: !o.bookVisit })} /></label>
+      <label className="togglecard" htmlFor="o-visit"><span>Book a "Checked by us" visit<small>Free · our team checks your kitchen</small></span><${Toggle} id="o-visit" label="Book a Checked by us visit" checked=${o.bookVisit} onChange=${() => set({ bookVisit: !o.bookVisit })} /></label>
       <p className="note">You go live as Owner-declared once our team approves the listing. A checked certificate makes you Certified; a passed visit makes you Checked by us.</p>
       <div className="btn-row"><button className="btn" onClick=${() => set({ step: 2 })}>Back</button><button className="btn primary" disabled=${busy} onClick=${run(() => { celebrate(true); d({ type: 'ownerSubmit' }); d({ type: 'toast', text: 'Submitted. Our team will review it.' }); })}>${busy ? Spinner() : null}${busy ? 'Submitting listing' : 'Submit listing'}</button></div>` : null}
   </div>`;
@@ -3832,7 +3835,7 @@ function AdminPage({ s, d }) {
 
 /* ---------- Guided tour: one linear walk through the whole product ---------- */
 const PLACE_NOOR = { type: 'go', role: 'diner', screen: 'place', placeId: 'auto' };
-const GUIDE = [
+const GUIDE_ALL = [
   { c: 'Welcome', t: 'Welcome to TrustPlate', b: 'A two-minute walk through the app, one screen at a time. Everything here is sample data. Use Next and Back, or tap around: the guide waits for you.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
   { c: 'Diner', t: 'Choose your view', b: 'When the app opens it asks what you are looking for: veg (pure veg, Jain, vegan) or non-veg (halal, not halal), one or more. We never ask your religion.', try: 'pick one or more, then save.', acts: [{ type: 'go', role: 'diner', screen: 'explore', sheet: { type: 'prefs', launch: true } }], target: ['.sheet .prefcards'] },
   { c: 'Diner', t: 'Your view stays fixed', b: 'It stays the same until you change it here or in your profile, so halal never mixes with other views by a stray tap.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.hero .yourview', '.mobile-prefs .yourview'] },
@@ -3853,14 +3856,15 @@ const GUIDE = [
   { c: 'Community', t: 'Your contributor profile', b: 'Points, level, stats and badges. A wrong addition costs points, so mapping fast never beats mapping right.', acts: [{ type: 'go', role: 'diner', screen: 'profile' }], target: ['.contrib'] },
   { c: 'Community', t: 'Add a place', b: 'Community moderators add places that go live at once as Community-reported. Other people’s suggestions need 3 check-in confirmations, and confirmed places earn 20 points.', acts: [{ type: 'go', role: 'diner', screen: 'add' }], target: ['.main form.card'] },
   { c: 'Restaurant owner', t: 'List for free', b: 'Owners list for free: name, area, what they serve and food facts. In the live app they sign in with a phone code first.', acts: [{ type: 'go', role: 'owner', ownerStep: 1 }], target: ['.ocard'] },
-  { c: 'Restaurant owner', t: 'Add proof', b: 'Upload a certificate to become Certified, or book our visit (about ₹999) to become Checked by us.', acts: [{ type: 'go', role: 'owner', ownerStep: 3 }], target: ['.upload'] },
+  { c: 'Restaurant owner', t: 'Add proof', b: 'Upload a certificate to become Certified, or book our free visit to become Checked by us.', acts: [{ type: 'go', role: 'owner', ownerStep: 3 }], target: ['.upload'] },
   { c: 'Restaurant owner', t: 'Track the status', b: 'We submitted a sample listing for you. It goes live as Owner-declared once our team approves it, then rises to Certified or Checked by us.', acts: [{ type: 'ownerTrack' }], target: ['.timeline'] },
   { c: 'Our team', t: 'The private review queue', b: 'Certificates, visits, reports, reported posts and new listings. Approve one and the app updates at once, and diners with alerts are notified.', try: 'approve the sample listing, then press Back.', acts: [{ type: 'role', role: 'admin' }], target: ['.qgrid'] },
-  { c: 'Support', t: 'Funded by the people who use it', b: 'TrustPlate stays free and never sells trust. People who value it can support it monthly or once, and support never changes a trust level or ranking.', try: 'pick a plan; no money moves in the demo.', acts: [{ type: 'go', role: 'diner', screen: 'support' }], target: ['.support-tiers'] },
-  { c: 'Support', t: 'Support for free: watch an ad', b: 'People who cannot pay can watch one short ad, only when they choose, up to 5 a day. Ads never appear on trust details, and alcohol, betting, dating, religion and politics ads are blocked.', acts: [{ type: 'go', role: 'diner', screen: 'support', sheet: { type: 'ad' } }], target: ['.sheet'] },
-  { c: 'Support', t: 'A sponsored place, once a day', b: 'At most once a day the app may open with a sponsored place that matches your view. Skip it anytime; paying never changes a trust level.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }, { type: 'sponsorShow' }], target: ['.sponsor'] },
+  { c: 'Support', t: 'Free, kept running by supporters', b: 'Every feature is free for diners and restaurants. Anyone who wants to can support it monthly or once, and support never changes a trust level or ranking.', try: 'pick a plan; no money moves in the demo.', acts: [{ type: 'go', role: 'diner', screen: 'support' }], target: ['.support-tiers'] },
+  { ads: true, c: 'Support', t: 'Support for free: watch an ad', b: 'People who cannot pay can watch one short ad, only when they choose, up to 5 a day. Ads never appear on trust details, and alcohol, betting, dating, religion and politics ads are blocked.', acts: [{ type: 'go', role: 'diner', screen: 'support', sheet: { type: 'ad' } }], target: ['.sheet'] },
+  { ads: true, c: 'Support', t: 'A sponsored place, once a day', b: 'At most once a day the app may open with a sponsored place that matches your view. Skip it anytime; paying never changes a trust level.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }, { type: 'sponsorShow' }], target: ['.sponsor'] },
   { c: 'Done', t: "That's TrustPlate", b: 'Explore on your own, or open All steps to jump anywhere. Reset puts the sample data back.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
 ];
+const GUIDE = GUIDE_ALL.filter((g) => ADS || !g.ads);
 const GUIDE_BRIEF = GUIDE.map((g) => ({ c: g.c, t: g.t }));
 const CHAPTER_ICON = { Welcome: 'sparkle', Diner: 'compass', Community: 'users', 'Restaurant owner': 'store', 'Our team': 'shield', Support: 'heart', Done: 'check' };
 
