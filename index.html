@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="description" content="Clickable prototype of TrustPlate. Find restaurants that match how you eat, each with a trust level and proof. Sample data only.">
+<meta name="description" content="TrustPlate by Zestro System. Find restaurants that match how you eat, each with a trust level and proof. Preview with sample listings.">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="TrustPlate by Zestro System: find halal, Jain, pure veg and vegan food you can trust">
-<meta property="og:description" content="Clickable prototype of TrustPlate. Find restaurants that match how you eat, each with a trust level and proof. Sample data only.">
+<meta property="og:description" content="Find restaurants that match how you eat, each with a trust level and proof. Preview with sample listings.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fbfcfb">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -14,6 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300..800&display=swap">
 <!-- Mobile UI libraries: Waves (Material tap ripple), Swiper (touch carousels), canvas-confetti (success bursts) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.6/waves.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/14.0.0/swiper-bundle.min.css">
 <style>
@@ -361,7 +365,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; accent-
 .footer-links button:hover { color: var(--brand); }
 
 /* ---------- Map ---------- */
-.app { --demo-h: 47px; }
+.app { --demo-h: 0px; }
 .app.embed { --demo-h: 0px; }
 .mapview { display: grid; grid-template-columns: 440px minmax(0, 1fr); height: calc(100dvh - var(--nav-h) - var(--demo-h)); min-height: 540px; }
 .maplist { background: var(--app); border-right: 1px solid var(--line); display: flex; flex-direction: column; min-height: 0; }
@@ -1256,6 +1260,29 @@ h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: te
   .prefcards.compact .pc .tick { width: 24px; height: 24px; }
 }
 
+/* real map */
+.maplist-items { grid-auto-rows: max-content; }
+.mapcanvas { isolation: isolate; }
+.realmap-wrap, .realmap { position: absolute; inset: 0; }
+.realmap { background: var(--map-land); font-family: var(--font); z-index: 0; }
+.map-prefs, .rail, .locate { z-index: 5; }
+.tpin { background: none; border: 0; filter: drop-shadow(0 3px 4px rgba(16, 24, 40, 0.3)); } .tpin svg { display: block; }
+.locate { position: absolute; right: 14px; bottom: 28px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--app); color: var(--brand); display: grid; place-items: center; box-shadow: var(--shadow-1); }
+.leaflet-top.leaflet-right { top: 6px; right: 4px; }
+.leaflet-bar { border: 1px solid var(--line) !important; border-radius: 14px !important; overflow: hidden; box-shadow: var(--shadow-1); }
+.leaflet-bar a { background: var(--app); color: var(--ink); border-color: var(--line); width: 36px !important; height: 36px !important; line-height: 36px !important; }
+.leaflet-control-attribution { font-size: 10px; }
+@media (max-width: 1023px) { .rail { bottom: 24px; } .locate { bottom: 142px; } .leaflet-control-zoom { display: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.6); } :root:not([data-theme="light"]) .leaflet-control-attribution { background: rgba(18, 23, 22, 0.8); color: #9aa6a2; } :root:not([data-theme="light"]) .leaflet-control-attribution a { color: #4fd6a6; } }
+
+/* who is adding */
+.who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.who button { border: 1.5px solid var(--line); background: var(--app); border-radius: 20px; padding: 14px; display: grid; justify-items: start; gap: 2px; text-align: left; }
+.who button .ic { color: var(--brand); width: 24px; height: 24px; margin-bottom: 6px; }
+.who button b { font-weight: 600; font-size: 15.5px; } .who button small { color: var(--muted); font-size: 12.5px; }
+.who button[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); }
+.field input::placeholder { color: var(--muted); font-weight: 400; opacity: 0.8; }
+
 /* big page headers */
 .support-hero, .owner-band, .onbw-hero { background: var(--mint-panel); color: var(--ink); }
 .support-hero p, .onbw-hero p { color: var(--muted); opacity: 1; } .support-hero .eyebrow, .onbw-hero .eyebrow, .owner-band .eyebrow { color: var(--brand); opacity: 1; }
@@ -1308,6 +1335,7 @@ h1 em { font-style: normal; background: var(--grad); -webkit-background-clip: te
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/htm/3.1.1/htm.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/node-waves/0.7.6/waves.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/14.0.0/swiper-bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.4/confetti.min.js"></script>
@@ -1531,17 +1559,42 @@ const hintsFor = (prefs) => {
 };
 const viewLabel = (prefs) => prefs.map((p) => PREF_LABEL[p]).join(' + ');
 
-/* The live app asks the phone which of these apps are installed; the demo pretends Zomato and Google Maps are. */
+const openUrl = (u) => { try { window.open(u, '_blank', 'noopener'); } catch (e) { /* blocked */ } };
 const ORDER_APPS = [
-  { name: 'Zomato', logo: 'Z', on: true, sub: 'Delivery and table booking' },
-  { name: 'Swiggy', logo: 'S', on: false, sub: 'Delivery and Dineout' },
+  { name: 'Zomato', logo: 'Z', sub: 'Delivery and table booking', url: (p) => 'https://www.zomato.com/' + p.city.toLowerCase() },
+  { name: 'Swiggy', logo: 'S', sub: 'Delivery and Dineout', url: (p) => 'https://www.swiggy.com/city/' + p.city.toLowerCase() },
 ];
 const MAP_APPS = [
-  { name: 'Google Maps', logo: 'G', on: true, sub: 'Turn-by-turn directions' },
-  { name: 'Mappls MapmyIndia', logo: 'M', on: false, sub: 'Indian maps app' },
+  { name: 'Google Maps', logo: 'G', sub: 'Turn-by-turn directions', url: (p) => 'https://www.google.com/maps/dir/?api=1&destination=' + llOf(p).join(',') },
+  { name: 'OpenStreetMap', logo: 'O', sub: 'Free, open map', url: (p) => 'https://www.openstreetmap.org/?mlat=' + llOf(p)[0] + '&mlon=' + llOf(p)[1] + '#map=16/' + llOf(p).join('/') },
 ];
-const APPS_NOTE = 'Demo: it pretends Zomato and Google Maps are on this phone. On Android the live app checks which apps are installed; on a computer it opens the websites.';
-const appMsg = (app, what) => (app.on ? 'Opening ' + what + ' in the ' + app.name + ' app.' : app.name + " isn't on this phone, so we open " + what + ' on its website.');
+const APPS_NOTE = 'Opens the app if it is on your phone, or its website.';
+function sharePlace(p, say) {
+  const text = p.name + ', ' + p.area + ', ' + p.city + ' on TrustPlate';
+  const url = window.location.href.split('#')[0].split('?')[0];
+  if (navigator.share) { navigator.share({ title: 'TrustPlate', text, url }).catch(() => {}); return; }
+  if (navigator.clipboard) { navigator.clipboard.writeText(text + ' ' + url).then(() => say('Link copied.'), () => say(url)); return; }
+  say(url);
+}
+/* Real map positions (area centres; the restaurants themselves are samples) */
+const AREA_LL = {
+  Pune: { Camp: [18.5158, 73.8777], 'Koregaon Park': [18.5362, 73.8939], Shivajinagar: [18.5308, 73.8475], Kondhwa: [18.4695, 73.889], 'Viman Nagar': [18.5679, 73.9143], Baner: [18.559, 73.7868], Kothrud: [18.5074, 73.8077], Hadapsar: [18.5089, 73.926], Wakad: [18.5987, 73.7688], Aundh: [18.558, 73.8075], Hinjewadi: [18.5913, 73.7389] },
+  Ahmedabad: { Navrangpura: [23.0365, 72.5611], 'Ashram Road': [23.0335, 72.5714], 'Relief Road': [23.0258, 72.5873], Satellite: [23.03, 72.517], Bodakdev: [23.0396, 72.512], Juhapura: [22.998, 72.528], Shahpur: [23.0395, 72.58], Mirzapur: [23.0325, 72.5835], Dariyapur: [23.0385, 72.593], Maninagar: [22.996, 72.603], Vastrapur: [23.035, 72.5293] },
+};
+const HOME_LL = { Pune: [18.5195, 73.873], Ahmedabad: [23.0385, 72.5575] };
+function llOf(p) {
+  const areas = AREA_LL[p.city] || {};
+  const key = Object.keys(areas).find((a) => a.toLowerCase() === String(p.area).trim().toLowerCase());
+  const base = key ? areas[key] : HOME_LL[p.city];
+  let h = 7;
+  for (const ch of p.id) h = (h * 33 + ch.charCodeAt(0)) >>> 0;
+  return [+(base[0] + ((h % 60) - 30) / 9000).toFixed(5), +(base[1] + (((h >> 6) % 60) - 30) / 9000).toFixed(5)];
+}
+function kmFromHome(p) {
+  const [a, b] = [HOME_LL[p.city], llOf(p)];
+  const x = (b[1] - a[1]) * Math.cos(((a[0] + b[0]) / 2) * Math.PI / 180) * 111.32;
+  return Math.max(0.1, Math.round(Math.hypot(x, (b[0] - a[0]) * 110.57) * 10) / 10);
+}
 
 const TOPICS = [
   ['newPlaces', 'New places near you', 'When a place that matches your view opens or is added'],
@@ -1755,7 +1808,7 @@ const CITIES = {
 
 const PLACES = [
   { id: 'noor', city: 'Pune', name: 'Noor Mahal Biryani', area: 'Camp', cuisine: 'Mughlai · Biryani', dish: 'biryani', price: '₹₹', rating: 4.5, reviewsCount: 312, open: true, openTill: '11:30 pm', hours: '12:00 pm – 11:30 pm', phone: '+91 00000 10142', x: 204, y: 244, dist: 0.6,
-    levels: { halal: { level: 'certified', issuer: 'Demo Halal Board', number: 'DEMO-HAL-2026-0142', validUntil: '31 Mar 2027', validISO: '2027-03-31' } },
+    levels: { halal: { level: 'certified', issuer: 'Sample Halal Board', number: 'SAMPLE-HAL-2026-0142', validUntil: '31 Mar 2027', validISO: '2027-03-31' } },
     tags: { alcohol: false, pork: false }, menu: ['Mutton dum biryani', 'Chicken korma', 'Sheer khurma'],
     reviewsList: [
       { name: 'Ayesha K.', stars: 5, text: 'Certificate is on the wall and matches the app. Biryani was excellent.', confirm: 'Confirmed halal', when: '2 days ago' },
@@ -1772,7 +1825,7 @@ const PLACES = [
   { id: 'annapurna', city: 'Pune', name: 'Annapurna Jain Bhojanalay', area: 'Shivajinagar', cuisine: 'Gujarati · Jain thali', dish: 'thali', price: '₹', rating: 4.6, reviewsCount: 410, open: true, openTill: '10:30 pm', hours: '11:00 am – 3:30 pm, 7:00 – 10:30 pm', phone: '+91 00000 10177', x: 118, y: 132, dist: 2.8,
     levels: {
       jain: { level: 'checked', visited: '5 Sep 2026', checks: VISIT_CHECKS.jain },
-      veg: { level: 'certified', issuer: 'Demo Veg & Jain Council', number: 'DEMO-VJ-2026-0077', validUntil: '30 Jun 2027', validISO: '2027-06-30' },
+      veg: { level: 'certified', issuer: 'Sample Veg & Jain Council', number: 'SAMPLE-VJ-2026-0077', validUntil: '30 Jun 2027', validISO: '2027-06-30' },
     },
     tags: { vegOnly: true, noOnionGarlic: true }, menu: ['Jain thali', 'Kadhi khichdi', 'Shrikhand'],
     reviewsList: [{ name: 'Hetal P.', stars: 5, text: 'Proper Jain food, no root vegetables at all.', confirm: 'Confirmed Jain', when: '1 day ago' }] },
@@ -1789,8 +1842,8 @@ const PLACES = [
 
   { id: 'navjain', city: 'Ahmedabad', name: 'Navrangpura Jain Rasoi', area: 'Navrangpura', cuisine: 'Gujarati · Jain', dish: 'thali', price: '₹', rating: 4.7, reviewsCount: 520, open: true, openTill: '10:30 pm', hours: '11:00 am – 10:30 pm', phone: '+91 00000 20114', x: 112, y: 150, dist: 0.4,
     levels: {
-      jain: { level: 'certified', issuer: 'Demo Veg & Jain Council', number: 'DEMO-VJ-2026-0021', validUntil: '31 Dec 2026', validISO: '2026-12-31' },
-      veg: { level: 'certified', issuer: 'Demo Veg & Jain Council', number: 'DEMO-VJ-2026-0021', validUntil: '31 Dec 2026', validISO: '2026-12-31' },
+      jain: { level: 'certified', issuer: 'Sample Veg & Jain Council', number: 'SAMPLE-VJ-2026-0021', validUntil: '31 Dec 2026', validISO: '2026-12-31' },
+      veg: { level: 'certified', issuer: 'Sample Veg & Jain Council', number: 'SAMPLE-VJ-2026-0021', validUntil: '31 Dec 2026', validISO: '2026-12-31' },
     },
     tags: { vegOnly: true, noOnionGarlic: true }, menu: ['Kathiyawadi thali', 'Dhokla', 'Basundi'],
     reviewsList: [{ name: 'Parth D.', stars: 5, text: 'Our family eats here every Sunday. Strictly Jain.', confirm: 'Confirmed Jain', when: '3 days ago' }] },
@@ -1804,14 +1857,14 @@ const PLACES = [
   { id: 'satellite', city: 'Ahmedabad', name: 'Satellite Thali House', area: 'Satellite', cuisine: 'Gujarati thali', dish: 'thali', price: '₹₹', rating: 4.5, reviewsCount: 340, open: true, openTill: '11 pm', hours: '11:30 am – 3:00 pm, 7:00 – 11:00 pm', phone: '+91 00000 20149', x: 60, y: 200, dist: 3.9,
     levels: {
       jain: { level: 'checked', visited: '28 Aug 2026', checks: VISIT_CHECKS.jain },
-      veg: { level: 'certified', issuer: 'Demo Veg & Jain Council', number: 'DEMO-VJ-2026-0054', validUntil: '31 Mar 2027', validISO: '2027-03-31' },
+      veg: { level: 'certified', issuer: 'Sample Veg & Jain Council', number: 'SAMPLE-VJ-2026-0054', validUntil: '31 Mar 2027', validISO: '2027-03-31' },
     },
     tags: { vegOnly: true, noOnionGarlic: true }, menu: ['Gujarati thali', 'Undhiyu', 'Aamras'], reviewsList: [] },
   { id: 'bodakdev', city: 'Ahmedabad', name: 'Bodakdev Vegan Co.', area: 'Bodakdev', cuisine: 'Vegan café', dish: 'chai', price: '₹₹', rating: 4.3, reviewsCount: 61, open: false, opens: '9 am', hours: '9:00 am – 6:00 pm', phone: '+91 00000 20152', x: 74, y: 92, dist: 4.5,
     levels: { vegan: { level: 'checked', visited: '2 Sep 2026', checks: VISIT_CHECKS.vegan }, veg: { level: 'owner' } },
     tags: { vegOnly: true }, menu: ['Oat milk chai', 'Vegan thepla wrap', 'Cacao smoothie'], reviewsList: [] },
   { id: 'juhapura', city: 'Ahmedabad', name: 'Juhapura Kebab Co.', area: 'Juhapura', cuisine: 'Kebabs · Rolls', dish: 'roll', price: '₹', rating: 4.4, reviewsCount: 260, open: true, openTill: '1 am', hours: '5:00 pm – 1:00 am', phone: '+91 00000 20166', x: 80, y: 332, dist: 6.1,
-    levels: { halal: { level: 'certified', issuer: 'Demo Halal Board', number: 'DEMO-HAL-2026-0310', validUntil: '15 Jan 2027', validISO: '2027-01-15' } },
+    levels: { halal: { level: 'certified', issuer: 'Sample Halal Board', number: 'SAMPLE-HAL-2026-0310', validUntil: '15 Jan 2027', validISO: '2027-01-15' } },
     tags: { alcohol: false, pork: false }, menu: ['Bara kebab', 'Chicken roll', 'Firni'], reviewsList: [] },
   { id: 'punjab', city: 'Pune', name: 'Punjab Da Dhaba', area: 'Viman Nagar', cuisine: 'Punjabi · Tandoor', dish: 'kebab', price: '₹₹', rating: 4.3, reviewsCount: 204, open: true, openTill: '11:30 pm', hours: '12:00 pm – 11:30 pm', phone: '+91 00000 10215', x: 284, y: 108, dist: 5.2,
     levels: { jhatka: { level: 'checked', visited: '18 Sep 2026', checks: VISIT_CHECKS.jhatka } },
@@ -1823,7 +1876,7 @@ const PLACES = [
 ];
 
 const QUEUE = [
-  { id: 'q-cert', type: 'certificate', placeId: 'kondhwa', pref: 'halal', issuer: 'Demo Halal Board', number: 'DEMO-HAL-2026-0388', validUntil: '30 Sep 2027', validISO: '2027-09-30', submitted: 'Today, 10:42' },
+  { id: 'q-cert', type: 'certificate', placeId: 'kondhwa', pref: 'halal', issuer: 'Sample Halal Board', number: 'SAMPLE-HAL-2026-0388', validUntil: '30 Sep 2027', validISO: '2027-09-30', submitted: 'Today, 10:42' },
   { id: 'q-visit', type: 'visit', placeId: 'tulsi', pref: 'jain', when: 'Visited today, 11:00', checks: VISIT_CHECKS.jain },
   { id: 'q-report', type: 'report', placeId: 'copper', reason: 'Says halal, but pork is on the menu', by: 'Imran S.', submitted: 'Yesterday' },
   { id: 'q-post', type: 'post', postId: 'p10', reason: 'Not about food (3 reports, hidden for now)', by: '3 people', submitted: 'Today' },
@@ -1907,12 +1960,12 @@ function visibleNotifs(s) {
 }
 const filtersActive = (s) => s.filters.certifiedOnly || s.filters.openNow || s.filters.topRated || (s.strict.noAlcohol && showAlcohol(s.prefs)) || (s.strict.noPork && showPork(s.prefs)) || !!s.cat || !!s.query || s.sort !== 'trust';
 
-const STORE_KEY = 'trustplate-web-v1';
+const STORE_KEY = 'trustplate-web-v2';
 function loadStored() {
   try { const raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
 }
 function persist(s) {
-  try { localStorage.setItem(STORE_KEY, JSON.stringify({ prefs: s.prefs, strict: s.strict, city: s.city, onboarded: s.onboarded, saved: s.saved, askOnOpen: s.askOnOpen, notif: s.notif, following: s.following, blocked: s.blocked, rulesAccepted: s.rulesAccepted, me: s.me, joined: s.joined, supportMine: s.support.mine, stripHidden: s.support.stripHidden, sponsorAt: s.sponsorAt })); } catch (e) { /* storage unavailable: the app still works */ }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify({ prefs: s.prefs, strict: s.strict, city: s.city, onboarded: s.onboarded, saved: s.saved, askOnOpen: s.askOnOpen, notif: s.notif, following: s.following, blocked: s.blocked, rulesAccepted: s.rulesAccepted, me: s.me, joined: s.joined, supportMine: s.support.mine, stripHidden: s.support.stripHidden, sponsorAt: s.sponsorAt, places: s.places, posts: s.posts, qa: s.qa, lists: s.lists, helpful: s.helpful, savedLists: s.savedLists, checkedIn: s.checkedIn, nextId: s.nextId })); } catch (e) { /* storage unavailable: the app still works */ }
 }
 function initialState(useStored) {
   const st = useStored ? loadStored() : null;
@@ -1922,7 +1975,7 @@ function initialState(useStored) {
     ? { asked: !!st.notif.asked, on: !!st.notif.on, topics: { ...NOTIF_DEFAULT.topics, ...st.notif.topics } } : clone(NOTIF_DEFAULT);
   return {
     role: 'diner', onboarded, askOnOpen, notif, notifs: clone(NOTIFS),
-    posts: clone(POSTS), qa: clone(QA), lists: clone(LISTS), helpful: {}, savedLists: [],
+    posts: st && Array.isArray(st.posts) ? st.posts : clone(POSTS), qa: st && Array.isArray(st.qa) ? st.qa : clone(QA), lists: st && Array.isArray(st.lists) ? st.lists : clone(LISTS), helpful: (st && st.helpful) || {}, savedLists: (st && st.savedLists) || [],
     following: st && Array.isArray(st.following) ? st.following : ['camp', 'oldcity'],
     blocked: st && Array.isArray(st.blocked) ? st.blocked : [], rulesAccepted: !!(st && st.rulesAccepted),
     me: st && st.me && typeof st.me.points === 'number' ? { ...ME_START, ...st.me } : clone(ME_START),
@@ -1936,9 +1989,9 @@ function initialState(useStored) {
     saved: st && Array.isArray(st.saved) ? st.saved : [],
     screen: onboarded ? 'explore' : 'onboard', from: 'explore',
     filters: { certifiedOnly: false, openNow: false, topRated: false }, sort: 'trust', cat: null, query: '',
-    placeId: null, sheet: onboarded && askOnOpen ? { type: 'prefs', launch: true, fresh: !(st && Array.isArray(st.prefs) && st.prefs.length) } : null, checkedIn: {}, pin: null,
-    places: clone(PLACES), queue: clone(QUEUE), owner: clone(OWNER_START),
-    toasts: [], nextId: 1,
+    placeId: null, sheet: onboarded && askOnOpen ? { type: 'prefs', launch: true, fresh: !(st && Array.isArray(st.prefs) && st.prefs.length) } : null, checkedIn: (st && st.checkedIn) || {}, pin: null,
+    places: st && Array.isArray(st.places) ? st.places : clone(PLACES).map((p) => ({ ...p, dist: kmFromHome(p) })), queue: clone(QUEUE), owner: clone(OWNER_START),
+    toasts: [], nextId: (st && st.nextId) || 1,
   };
 }
 const OFFSETS = [[34, -30], [-42, 26], [50, 20], [-28, -44]];
@@ -2019,9 +2072,9 @@ function reducer(s, a) {
     case 'post': {
       const pl = a.data.placeId ? s.places.find((p) => p.id === a.data.placeId) : null;
       const prs = pl ? Object.keys(pl.levels).filter((pr) => s.prefs.includes(pr)) : [];
-      const post = { id: 'up' + s.nextId, city: s.city, communityId: a.data.communityId, prefs: prs.length ? prs : [...s.prefs], kind: a.data.kind, author: 'You (demo)', lvl: rankFor(s.me.points).name, badge: pl && s.checkedIn[pl.id] ? 'visited' : null, text: a.data.text, placeId: a.data.placeId, when: 'Just now', helpful: 0, replies: 0, held: !!a.held };
+      const post = { id: 'up' + s.nextId, city: s.city, communityId: a.data.communityId, prefs: prs.length ? prs : [...s.prefs], kind: a.data.kind, author: 'You', lvl: rankFor(s.me.points).name, badge: pl && s.checkedIn[pl.id] ? 'visited' : null, text: a.data.text, placeId: a.data.placeId, when: 'Just now', helpful: 0, replies: 0, held: !!a.held };
       const next = { ...s, posts: [post, ...s.posts], sheet: null, nextId: s.nextId + 1, rulesAccepted: true };
-      if (a.data.kind === 'question' && pl && !a.held) next.qa = [{ id: 'uq' + s.nextId, placeId: pl.id, author: 'You (demo)', text: a.data.text, when: 'Just now', answers: [] }, ...s.qa];
+      if (a.data.kind === 'question' && pl && !a.held) next.qa = [{ id: 'uq' + s.nextId, placeId: pl.id, author: 'You', text: a.data.text, when: 'Just now', answers: [] }, ...s.qa];
       if (a.held) {
         next.queue = [...s.queue, { id: 'q' + next.nextId, type: 'post', postId: post.id, reason: a.heldReason || 'Held automatically for review', by: 'Auto-check', submitted: 'Just now' }];
         next.nextId += 1;
@@ -2037,7 +2090,7 @@ function reducer(s, a) {
     case 'sponsorClose': return { ...s, sponsor: null, sponsorAt: Date.now() };
     case 'block': return { ...s, blocked: s.blocked.includes(a.author) ? s.blocked : [...s.blocked, a.author] };
     case 'unblock': return { ...s, blocked: s.blocked.filter((x) => x !== a.author) };
-    case 'reportPost': return { ...s, sheet: null, nextId: s.nextId + 1, queue: [...s.queue, { id: 'q' + s.nextId, type: 'post', postId: a.id, reason: a.reason, by: 'You (demo)', submitted: 'Just now' }] };
+    case 'reportPost': return { ...s, sheet: null, nextId: s.nextId + 1, queue: [...s.queue, { id: 'q' + s.nextId, type: 'post', postId: a.id, reason: a.reason, by: 'You', submitted: 'Just now' }] };
     case 'city': return { ...s, city: a.city, pin: null };
     case 'query': return { ...s, query: a.value };
     case 'pin': return { ...s, pin: a.id };
@@ -2056,16 +2109,16 @@ function reducer(s, a) {
         ? { ...p, rating: p.rating || a.review.stars, reviewsCount: p.reviewsCount + 1, reviewsList: [a.review, ...p.reviewsList] } : p)) }, 10, (m) => ({ reviews: m.reviews + 1 }), 'review after a check-in');
     case 'report':
       return { ...s, sheet: null, nextId: s.nextId + 1,
-        queue: [...s.queue, { id: 'q' + s.nextId, type: 'report', placeId: a.id, reason: a.reason, by: 'You (demo)', submitted: 'Just now' }] };
+        queue: [...s.queue, { id: 'q' + s.nextId, type: 'report', placeId: a.id, reason: a.reason, by: 'You', submitted: 'Just now' }] };
     case 'suggest': {
       const c = CITIES[s.city];
       const off = OFFSETS[s.nextId % OFFSETS.length];
-      const by = a.asModerator ? COMMUNITY[s.city] : 'You (suggestion)';
+      const own = !!a.data.owner;
       const levels = {};
-      a.data.prefs.forEach((pr) => { levels[pr] = { level: 'community', addedBy: by, confirmations: 0 }; });
-      const place = { id: 'u' + s.nextId, city: s.city, name: a.data.name.trim(), area: a.data.area.trim() || 'Area not added', cuisine: a.data.cuisine.trim() || 'Restaurant', dish: a.data.dish || 'roll', price: '₹₹', rating: null, reviewsCount: 0, open: true, openTill: 'late', hours: 'Hours not added yet', phone: 'Not added yet', x: c.you.x + off[0], y: c.you.y + off[1], dist: 0.8, levels, tags: { ...a.data.tags }, menu: [], reviewsList: [] };
-      if (a.asModerator) return award({ ...s, places: [...s.places, place], nextId: s.nextId + 1 }, 20, (m) => ({ placesConfirmed: m.placesConfirmed + 1 }), 'you added ' + place.name);
-      return { ...s, nextId: s.nextId + 1, me: { ...s.me, placesPending: s.me.placesPending + 1 }, queue: [...s.queue, { id: 'q' + s.nextId, type: 'community', place, by: 'You (demo)', confirmations: 0 }] };
+      a.data.prefs.forEach((pr) => { levels[pr] = own ? { level: 'owner', note: 'The owner says the food is ' + PREF_LABEL[pr].toLowerCase() + '.' } : { level: 'community', addedBy: 'You', confirmations: 0 }; });
+      const place = { id: 'u' + s.nextId, city: s.city, name: a.data.name.trim(), area: a.data.area.trim() || 'Area not added', cuisine: a.data.cuisine.trim() || 'Restaurant', dish: a.data.dish || 'roll', price: '₹₹', rating: null, reviewsCount: 0, open: true, openTill: 'late', hours: 'Hours not added yet', phone: 'Not added yet', x: c.you.x + off[0], y: c.you.y + off[1], dist: 0.8, mine: true, review: own ? [a.data.cert ? 'certificate' : '', a.data.visit ? 'visit' : ''].filter(Boolean) : [], levels, tags: { ...a.data.tags }, menu: [], reviewsList: [] };
+      place.dist = kmFromHome(place);
+      return { ...s, places: [...s.places, place], placeId: place.id, from: 'explore', screen: 'place', sheet: null, nextId: s.nextId + 1, me: own ? s.me : { ...s.me, placesPending: s.me.placesPending + 1 } };
     }
     case 'decide': {
       const item = s.queue.find((q) => q.id === a.itemId);
@@ -2105,8 +2158,8 @@ function reducer(s, a) {
       }
       let out = { ...s, places, owner, queue, posts, notifs: notes.length ? [...notes, ...s.notifs] : s.notifs, nextId: s.nextId + notes.length };
       // The demo user's own suggestions and reports earn points once our team confirms them.
-      if (item.by === 'You (demo)' && item.type === 'community') out = award(out, a.ok ? 20 : 0, (m) => ({ placesPending: Math.max(0, m.placesPending - 1), placesConfirmed: m.placesConfirmed + (a.ok ? 1 : 0) }), a.ok ? item.place.name + ' was confirmed' : null);
-      if (item.by === 'You (demo)' && item.type === 'report' && a.ok === 'hide') out = award(out, 15, (m) => ({ reportsUpheld: m.reportsUpheld + 1 }), 'your report was upheld');
+      if (item.by === 'You' && item.type === 'community') out = award(out, a.ok ? 20 : 0, (m) => ({ placesPending: Math.max(0, m.placesPending - 1), placesConfirmed: m.placesConfirmed + (a.ok ? 1 : 0) }), a.ok ? item.place.name + ' was confirmed' : null);
+      if (item.by === 'You' && item.type === 'report' && a.ok === 'hide') out = award(out, 15, (m) => ({ reportsUpheld: m.reportsUpheld + 1 }), 'your report was upheld');
       return out;
     }
     case 'owner': return { ...s, owner: { ...s.owner, ...a.patch } };
@@ -2124,7 +2177,7 @@ function reducer(s, a) {
       const items = [{ id: 'q' + s.nextId, type: 'owner', place, submitted: 'Just now' }];
       if (o.certFile) {
         const pref = o.prefs.includes('halal') ? 'halal' : o.prefs[0];
-        items.push({ id: 'q' + n, type: 'certificate', placeId: id, pref, issuer: pref === 'halal' ? 'Demo Halal Board' : 'Demo Veg & Jain Council', number: 'DEMO-' + (pref === 'halal' ? 'HAL' : 'VJ') + '-2026-' + (400 + n), validUntil: '31 Mar 2027', validISO: '2027-03-31', submitted: 'Just now', fromOwner: true, file: o.certFile });
+        items.push({ id: 'q' + n, type: 'certificate', placeId: id, pref, issuer: pref === 'halal' ? 'Sample Halal Board' : 'Sample Veg & Jain Council', number: 'SAMPLE-' + (pref === 'halal' ? 'HAL' : 'VJ') + '-2026-' + (400 + n), validUntil: '31 Mar 2027', validISO: '2027-03-31', submitted: 'Just now', fromOwner: true, file: o.certFile });
         n += 1;
       }
       if (o.bookVisit) {
@@ -2175,7 +2228,7 @@ function proofText(info) {
   if (info.level === 'certified') return info.validUntil ? 'Certificate valid till ' + info.validUntil : 'Certificate checked';
   if (info.level === 'checked') return info.visited ? 'Our team visited on ' + info.visited : 'Visited by our team';
   if (info.level === 'owner') return 'Owner says so, not checked yet';
-  return info.confirmations ? 'Confirmed by ' + info.confirmations + ' check-ins' : 'Added by the community';
+  return info.confirmations ? 'Confirmed by ' + info.confirmations + ' check-ins' : info.addedBy === 'You' ? 'Added by you, needs 3 check-ins' : 'Added by the community';
 }
 function TrustProof({ info }) {
   return html`<div className=${'proof lv-' + info.level}><${TrustMeter} level=${info.level} /><span>${proofText(info)}</span></div>`;
@@ -2396,22 +2449,6 @@ function PlaceCard({ p, s, d, prefs, preview }) {
 }
 
 /* ---------- Top of page ---------- */
-function DemoBar({ s, d, onGuide, onTour, onReset }) {
-  return html`<div className="demobar">
-    <div className="container">
-      <div className="dm-l"><span className="demo-pill">Demo</span><span>Sample data · nothing here is a real restaurant</span></div>
-      <div className="dm-r">
-        <span className="dm-note">View as · demo only</span>
-        <div className="dseg" role="group" aria-label="View as (demo only)">
-          ${ROLES.map((r) => html`<button key=${r.id} aria-pressed=${s.role === r.id} aria-label=${r.label} onClick=${() => d({ type: 'role', role: r.id })}><span className="full">${r.label}</span><span className="short">${r.short}</span></button>`)}
-        </div>
-        <button className="dbtn dbtn-hi" onClick=${onGuide}>${I('sparkle')}<span className="lbl-l">Guided tour</span><span className="lbl-s">Tour</span></button>
-        <button className="dbtn tour-link" onClick=${onTour}>All steps</button>
-        <button className="dbtn dbtn-reset" onClick=${onReset} aria-label="Reset demo">${I('reset')}<span>Reset</span></button>
-      </div>
-    </div>
-  </div>`;
-}
 
 function Logo({ d, sub, cls }) {
   return html`<button className=${'logo ' + (cls || '')} onClick=${() => d({ type: 'go', role: 'diner', screen: 'explore' })} aria-label="TrustPlate home">
@@ -2469,7 +2506,6 @@ function TopNav({ s, d }) {
         ${link('map', 'Map', 'map')}
         ${link('community', 'Community', 'chat')}
         ${link('saved', 'Saved', 'bookmark')}
-        <button className="sub-link sub-for" onClick=${() => d({ type: 'role', role: 'owner' })}>${I('store')}For restaurants</button>
       </div>
     </nav>
   </header>`;
@@ -2625,6 +2661,68 @@ function MapSvg({ s, d, list, selId }) {
   </svg>`;
 }
 
+// A real, zoomable street map (Leaflet + OpenStreetMap). Falls back to the sketch if the map library cannot load.
+const pinHtml = (lv, on) => '<svg width="' + (on ? 44 : 34) + '" viewBox="-14 -26 28 34"><path d="M0 6C0 6-12-4-12-12A12 12 0 0 1 12-12C12-4 0 6 0 6Z" fill="' + LEVEL_COLOR[lv] + '" stroke="#fff" stroke-width="2"/><circle cy="-12" r="4.5" fill="#fff"/></svg>';
+function RealMap({ s, d, list, selId }) {
+  const box = useRef(null);
+  const ref = useRef({ map: null, marks: {}, me: null });
+  const [finding, setFinding] = useState(false);
+  useEffect(() => {
+    const L = window.L;
+    const map = L.map(box.current, { zoomControl: false, attributionControl: true }).setView(HOME_LL[s.city], 13);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    ref.current.map = map;
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(() => map.invalidateSize()) : null;
+    if (ro) ro.observe(box.current);
+    return () => { if (ro) ro.disconnect(); map.remove(); ref.current = { map: null, marks: {}, me: null }; };
+  }, []);
+  const ids = list.map((p) => p.id).join(',');
+  useEffect(() => {
+    const L = window.L; const r = ref.current; if (!r.map) return;
+    Object.values(r.marks).forEach((m) => m.remove());
+    r.marks = {};
+    list.forEach((p) => {
+      const lv = p.levels[topPref(p, s.prefs)].level;
+      const m = L.marker(llOf(p), { icon: L.divIcon({ className: 'tpin', html: pinHtml(lv, false), iconSize: [34, 42], iconAnchor: [17, 40] }), title: p.name, alt: p.name + ', ' + LEVELS[lv].label, keyboard: true });
+      m.on('click', () => d({ type: 'pin', id: p.id }));
+      m.addTo(r.map);
+      r.marks[p.id] = m;
+    });
+    const wide = box.current.clientWidth > 700;
+    if (list.length) r.map.fitBounds(L.latLngBounds(list.map(llOf)), { paddingTopLeft: [40, wide ? 60 : 90], paddingBottomRight: [40, wide ? 50 : 160], maxZoom: 15, animate: false });
+    else r.map.setView(HOME_LL[s.city], 13);
+  }, [ids, s.city, s.prefs.join()]);
+  const first = useRef(true);
+  useEffect(() => {
+    const L = window.L; const r = ref.current;
+    list.forEach((p) => {
+      const m = r.marks[p.id]; if (!m) return;
+      const on = p.id === selId; const lv = p.levels[topPref(p, s.prefs)].level;
+      m.setIcon(L.divIcon({ className: 'tpin' + (on ? ' on' : ''), html: pinHtml(lv, on), iconSize: on ? [44, 54] : [34, 42], iconAnchor: on ? [22, 51] : [17, 40] }));
+      m.setZIndexOffset(on ? 1000 : 0);
+    });
+    if (first.current) { first.current = false; return; }
+    const p = list.find((x) => x.id === selId);
+    if (p && s.pin && r.map) r.map.panInside(llOf(p), { paddingTopLeft: [50, 110], paddingBottomRight: [50, 180] });
+  }, [selId, ids]);
+  const locate = () => {
+    const say = (text) => d({ type: 'toast', text });
+    if (!navigator.geolocation) { say('This browser cannot share your location.'); return; }
+    setFinding(true);
+    navigator.geolocation.getCurrentPosition((g) => {
+      setFinding(false);
+      const L = window.L; const r = ref.current; if (!r.map) return;
+      const at = [g.coords.latitude, g.coords.longitude];
+      if (r.me) r.me.remove();
+      r.me = L.circleMarker(at, { radius: 8, color: '#ffffff', weight: 3, fillColor: '#1f6fb8', fillOpacity: 1 }).addTo(r.map).bindTooltip('You are here');
+      r.map.setView(at, 14);
+    }, () => { setFinding(false); say('Allow location for this site to see where you are.'); }, { enableHighAccuracy: true, timeout: 10000 });
+  };
+  return html`<div className="realmap-wrap"><div className="realmap" ref=${box} role="application" aria-label=${'Map of ' + s.city + ' with ' + list.length + ' places'}></div>
+    <button className="locate" onClick=${locate} aria-label="Show my location">${finding ? Spinner() : I('nav')}</button></div>`;
+}
 function MapView({ s, d }) {
   const list = visiblePlaces(s);
   const selId = list.some((p) => p.id === s.pin) ? s.pin : (list[0] ? list[0].id : null);
@@ -2675,9 +2773,8 @@ function MapView({ s, d }) {
       </div>
     </aside>
     <div className="mapcanvas">
-      <${MapSvg} s=${s} d=${d} list=${list} selId=${selId} />
+      ${window.L ? html`<${RealMap} s=${s} d=${d} list=${list} selId=${selId} />` : html`<${MapSvg} s=${s} d=${d} list=${list} selId=${selId} />`}
       <div className="map-prefs"><${YourView} s=${s} d=${d} /></div>
-      <div className="map-top"><span className="map-hint">Sketch map · the real app uses OpenStreetMap</span></div>
       <div className="rail" ref=${railRef}>
         ${list.length ? list.map((p) => {
           const top = topPref(p, s.prefs);
@@ -2765,7 +2862,7 @@ function Place({ s, d }) {
       <span className="hero-fade"></span>
       <button className="fab-btn fab-left" onClick=${() => d({ type: 'back' })} aria-label="Back">${I('back')}</button>
       <div className="fab-right">
-        <button className="fab-btn" onClick=${() => say('The live app opens your share menu here.')} aria-label="Share">${I('share')}</button>
+        <button className="fab-btn" onClick=${() => sharePlace(p, say)} aria-label="Share">${I('share')}</button>
         <button className=${'fab-btn' + (saved ? ' on' : '')} aria-pressed=${saved} aria-label=${saved ? 'Remove from saved' : 'Save'} onClick=${toggleSave}>${I(saved ? 'heartFill' : 'heart')}</button>
       </div>
     </div>
@@ -2779,6 +2876,7 @@ function Place({ s, d }) {
         </header>
         <section className="pblock" aria-labelledby="h-trust">
           <h2 className="pblock-h" id="h-trust">${I('shield')}Why you can trust this</h2>
+          ${p.review && p.review.length ? html`<div className="flag">In review: ${p.review.join(' and ')}. Your trust level rises once it is checked.</div>` : null}
           <${TrustLadder} pref=${order[0]} info=${p.levels[order[0]]} />
           <div className="trust-grid">${order.map((pr) => html`<${TrustCard} key=${pr} pref=${pr} info=${p.levels[pr]} active=${s.prefs.includes(pr)} />`)}</div>
         </section>
@@ -2810,22 +2908,22 @@ function Place({ s, d }) {
         </section>
         <section className="pblock">
           <button className="report" onClick=${() => d({ type: 'sheet', sheet: { type: 'report', id: p.id } })}>${I('flag')}Report a problem with this listing</button>
-          <p className="note">Our team checks every report. Listings are never removed automatically.</p>
+          <p className="note">Our team checks every report. Listings are never removed automatically.${p.mine ? ' You added this place; it is saved on this device.' : ' This is a sample listing.'}</p>
         </section>
       </div>
       <aside className="place-side" aria-label="Order and directions">
         <div className="side-card">
           <h2>Order online</h2>
           <p className="note">We don't deliver. We open this restaurant in the delivery app on your phone, or on its website if the app isn't there.</p>
-          <${AppList} apps=${ORDER_APPS} onPick=${(app) => say(appMsg(app, p.name))} />
+          <${AppList} apps=${ORDER_APPS} p=${p} />
         </div>
         <div className="side-card">
           <div className="side-actions">
-            <button className="sact" onClick=${() => say('Sample number ' + p.phone + '. The live app starts a call.')}>${I('phone')}Call</button>
+            <button className="sact" onClick=${() => say('This is a sample listing, so it has no real phone number.')}>${I('phone')}Call</button>
             <button className="sact" onClick=${() => d({ type: 'sheet', sheet: { type: 'directions', id: p.id } })}>${I('nav')}Directions</button>
             <button className=${'sact' + (saved ? ' on' : '')} aria-pressed=${saved} onClick=${toggleSave}>${I(saved ? 'heartFill' : 'heart')}${saved ? 'Saved' : 'Save'}</button>
           </div>
-          <p className="note">Phone: ${p.phone} (sample number)</p>
+          <p className="note">Sample listing, shown for preview.</p>
         </div>
       </aside>
     </div>
@@ -2856,7 +2954,7 @@ function PlaceBar({ s, d }) {
   const p = s.places.find((x) => x.id === s.placeId);
   if (!p || p.hidden) return null;
   return html`<div className="placebar">
-    <button className="ibtn" aria-label="Call" onClick=${() => d({ type: 'toast', text: 'Sample number ' + p.phone + '. The live app starts a call.' })}>${I('phone')}</button>
+    <button className="ibtn" aria-label="Call" onClick=${() => d({ type: 'toast', text: 'This is a sample listing, so it has no real phone number.' })}>${I('phone')}</button>
     <button className="ibtn" aria-label="Directions" onClick=${() => d({ type: 'sheet', sheet: { type: 'directions', id: p.id } })}>${I('nav')}</button>
     <button className="btn primary grow" onClick=${() => d({ type: 'sheet', sheet: { type: 'order', id: p.id } })}>Order online</button>
   </div>`;
@@ -2889,7 +2987,7 @@ function PostCard({ post, s, d }) {
     ${pl ? html`<${MiniPlace} p=${pl} s=${s} d=${d} />` : null}
     <div className="post-actions">
       <button className="pa" aria-pressed=${marked} onClick=${() => d({ type: 'helpful', id: post.id })}>${I('thumb')}Helpful · ${post.helpful + (marked ? 1 : 0)}</button>
-      <button className="pa" onClick=${() => d({ type: 'toast', text: 'Replies open in the live app (' + post.replies + ' so far).' })}>${I('chat')}${post.replies} ${post.replies === 1 ? 'reply' : 'replies'}</button>
+      <button className="pa" onClick=${() => d({ type: 'toast', text: post.replies + ' replies. Reading replies is coming soon.' })}>${I('chat')}${post.replies} ${post.replies === 1 ? 'reply' : 'replies'}</button>
       <button className="pa flag" onClick=${() => d({ type: 'sheet', sheet: { type: 'reportPost', id: post.id } })} aria-label="Report this post">${I('flag')}</button>
     </div>
   </article>`;
@@ -2984,7 +3082,7 @@ function Community({ s, d }) {
             <li>${I('ban')}Nothing illegal: no alcohol, drug or betting promotion, no personal details or phone numbers.</li>
             <li>${I('flag')}A problem with a listing? Use Report, so our team checks it with the restaurant.</li>
             <li>${I('users')}Be kind. Report or block anyone; posts with 3 reports are hidden until our team checks them.</li>
-            <li>${I('pin')}In the live app you can post after your first check-in.</li>
+            <li>${I('pin')}Check in at places you visit, so your posts carry a Visited badge.</li>
           </ul>
         </div>
       </aside>
@@ -2997,7 +3095,7 @@ function Leaders({ s, d }) {
   const [mode, setMode] = useState('people');
   const me = s.me;
   const people = [...(LEADERS[s.city] || []).filter((l) => l.prefs.some((pr) => s.prefs.includes(pr))),
-    { name: 'You (demo)', month: me.month, places: me.placesConfirmed, lvl: rankFor(me.points).name, comm: '', me: true }].sort((a, b) => b.month - a.month);
+    { name: 'You', month: me.month, places: me.placesConfirmed, lvl: rankFor(me.points).name, comm: '', me: true }].sort((a, b) => b.month - a.month);
   const comms = cityCommunities(s).map((c) => ({ ...c, verified: COMM_STATS[c.id] || 0 })).sort((a, b) => b.verified - a.verified);
   const chals = CHALLENGES.filter((c) => c.city === s.city && c.prefs.some((pr) => s.prefs.includes(pr)));
   const medal = (i) => 'rank-n' + (i < 3 ? ' r' + (i + 1) : '');
@@ -3058,7 +3156,7 @@ function ContribCard({ s, d }) {
     <div className="contrib-top">
       <span className="contrib-av">${I('user')}</span>
       <div className="contrib-name">
-        <h2 className="card-h">Demo user<span className="lvl-chip">${r.name}</span>${s.support.mine ? html`<span className="lvl-chip sup">${I('heartFill')}Supporter</span>` : null}</h2>
+        <h2 className="card-h">You<span className="lvl-chip">${r.name}</span>${s.support.mine ? html`<span className="lvl-chip sup">${I('heartFill')}Supporter</span>` : null}</h2>
         <p className="note">${me.points} points · ${next ? (next.min - me.points) + ' more to ' + next.name + ': ' + next.perk.toLowerCase() : 'Top level reached'}</p>
       </div>
       <button className="btn outline sm" onClick=${() => d({ type: 'go', screen: 'community', commTab: 'leaders' })}>${I('star')}Leaderboard</button>
@@ -3092,7 +3190,7 @@ function Support({ s, d }) {
       <div className="goal">
         <div className="goal-top"><b>${rupees(total)}</b><span>of ${rupees(sp.goal)} this month · ${sp.supporters} supporters</span></div>
         <div className="goal-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><i style=${{ width: pct + '%' }}></i></div>
-        <small>${ADS ? 'Includes about ' + rupees(adIncome) + ' from ' + sp.adViews.toLocaleString('en-IN') + ' support ad views. ' : ''}The goal covers this month's running costs. Sample numbers in this demo.</small>
+        <small>${ADS ? 'Includes about ' + rupees(adIncome) + ' from ' + sp.adViews.toLocaleString('en-IN') + ' support ad views. ' : ''}The goal covers this month's running costs. Sample numbers in this preview.</small>
       </div>
     </div></section>
     <div className="container page">
@@ -3134,8 +3232,8 @@ function Support({ s, d }) {
         </section>
         <section className="card">
           <h2 className="card-h">Grants, incubators and investors</h2>
-          <p className="note">We are applying to the Startup India Seed Fund and to incubators. If your organisation wants to back trusted food information, talk to the founders.</p>
-          <button className="btn outline" onClick=${() => d({ type: 'toast', text: 'The live app opens a contact form for the founders.' })}>Contact the founders</button>
+          <p className="note">If your organisation wants to back trusted food information, talk to the founders.</p>
+          <button className="btn outline" onClick=${() => d({ type: 'toast', text: 'The contact form is coming soon.' })}>Contact the founders</button>
         </section>
       </div>
       <p className="note legal">TrustPlate is a company, not a charity, so support payments are not tax-deductible donations. We do not collect zakat or any religious giving.</p>
@@ -3203,29 +3301,33 @@ function Saved({ s, d }) {
 }
 
 function AddPlace({ s, d }) {
-  const [f, setF] = useState({ ...ADD_DEFAULT[s.city][isNonVeg([s.prefs[0]]) ? 'nonveg' : 'veg'], prefs: [s.prefs[0]], tags: { alcohol: false, pork: false }, mod: true });
+  const [f, setF] = useState({ owner: false, name: '', area: '', cuisine: '', prefs: [s.prefs[0]], tags: { alcohol: false, pork: false }, cert: '', visit: true });
   const set = (patch) => setF({ ...f, ...patch });
-  const community = COMMUNITY[s.city];
   const [busy, run] = useBusy(850);
+  const send = () => {
+    celebrate(true);
+    d({ type: 'suggest', data: { ...f, dish: isNonVeg(f.prefs) ? 'biryani' : 'thali', tags: isNonVeg(f.prefs) ? f.tags : { vegOnly: true } } });
+    d({ type: 'toast', text: f.owner ? f.name.trim() + ' is listed. You can add more details anytime.' : f.name.trim() + ' is added. 3 check-ins confirm it, then you get 20 points.' });
+  };
   const submit = (e) => {
     e.preventDefault();
     if (!f.name.trim()) { d({ type: 'toast', text: "Add the restaurant's name first." }); return; }
-    if (!f.prefs.length) { d({ type: 'toast', text: 'Pick at least one: halal, Jain, pure veg or vegan.' }); return; }
+    if (!f.area.trim()) { d({ type: 'toast', text: 'Add the area, so people can find it.' }); return; }
+    if (!f.prefs.length) { d({ type: 'toast', text: 'Pick at least one food type.' }); return; }
     run(send)();
   };
-  const send = () => {
-    celebrate(f.mod);
-    d({ type: 'suggest', data: f, asModerator: f.mod });
-    d({ type: 'toast', text: f.mod ? f.name.trim() + ' is live, credited to ' + community + '.' : 'Sent. It goes live after 3 check-in confirmations or a moderator approves it, and you get 20 points.' });
-    if (f.mod) d({ type: 'go', screen: 'explore' });
-  };
   return html`<div className="container page page-narrow">
-    <div className="page-h"><p className="eyebrow">Community</p><h1>Add a place</h1><p>Know a place that fits? Add it for everyone in ${s.city}.</p></div>
+    <div className="page-h"><p className="eyebrow">Free for everyone</p><h1>Add a place</h1><p>A place you love, or your own restaurant in ${s.city}.</p></div>
     <form className="card" onSubmit=${submit}>
+      <div className="who" role="group" aria-label="Who is adding this place">
+        <button type="button" aria-pressed=${!f.owner} onClick=${() => set({ owner: false })}>${I('heart')}<b>I'm a foodie</b><small>I know this place</small></button>
+        <button type="button" aria-pressed=${f.owner} onClick=${() => set({ owner: true })}>${I('store')}<b>I own it</b><small>This is my restaurant</small></button>
+      </div>
       <div className="form-grid">
-        <label className="field full" htmlFor="a-name">Restaurant name<input id="a-name" value=${f.name} onChange=${(e) => set({ name: e.target.value })} /></label>
-        <label className="field" htmlFor="a-area">Area<input id="a-area" value=${f.area} onChange=${(e) => set({ area: e.target.value })} /></label>
-        <label className="field" htmlFor="a-cuisine">Cuisine<input id="a-cuisine" value=${f.cuisine} onChange=${(e) => set({ cuisine: e.target.value })} /></label>
+        <label className="field full" htmlFor="a-name">Restaurant name<input id="a-name" placeholder="Name on the board" value=${f.name} onChange=${(e) => set({ name: e.target.value })} /></label>
+        <label className="field" htmlFor="a-area">Area<input id="a-area" list="a-areas" placeholder=${'For example ' + CITIES[s.city].home} value=${f.area} onChange=${(e) => set({ area: e.target.value })} /></label>
+        <datalist id="a-areas">${Object.keys(AREA_LL[s.city]).map((a) => html`<option key=${a} value=${a} />`)}</datalist>
+        <label className="field" htmlFor="a-cuisine">Cuisine<input id="a-cuisine" placeholder="For example Mughlai" value=${f.cuisine} onChange=${(e) => set({ cuisine: e.target.value })} /></label>
         <div className="field full">Food here is
           <div className="choice" role="group" aria-label="Food here is">
             ${PREFS.map((p) => html`<button type="button" key=${p.id} aria-pressed=${f.prefs.includes(p.id)} onClick=${() => set({ prefs: f.prefs.includes(p.id) ? f.prefs.filter((x) => x !== p.id) : [...f.prefs, p.id] })}>${p.label}</button>`)}
@@ -3234,22 +3336,23 @@ function AddPlace({ s, d }) {
         ${isNonVeg(f.prefs) ? html`<div className="field full">Food facts
           <div className="choice" role="group" aria-label="Food facts">
             <button type="button" aria-pressed=${f.tags.alcohol} onClick=${() => set({ tags: { ...f.tags, alcohol: !f.tags.alcohol } })}>Serves alcohol</button>
-            ${showPork(f.prefs) ? html`<button type="button" aria-pressed=${f.tags.pork} onClick=${() => set({ tags: { ...f.tags, pork: !f.tags.pork } })}>Pork on menu</button>` : null}
+            <button type="button" aria-pressed=${f.tags.pork} onClick=${() => set({ tags: { ...f.tags, pork: !f.tags.pork } })}>Pork on menu</button>
           </div>
         </div>` : null}
       </div>
-      <label className="togglecard" htmlFor="a-mod"><span>Post as moderator of ${community}<small>Demo community. Moderators' places go live at once.</small></span>
-        <${Toggle} id="a-mod" label=${'Post as moderator of ' + community} checked=${f.mod} onChange=${() => set({ mod: !f.mod })} /></label>
-      <p className="note">${f.mod ? 'Shown as "Added by ' + community + '". Community places never rise above Community-reported.' : 'Your suggestion goes live after 3 people confirm it with check-ins, or a moderator approves it.'}</p>
-      <div className="btn-row"><button className="btn primary" type="submit" disabled=${busy}>${busy ? Spinner() : null}${f.mod ? (busy ? 'Adding place' : 'Add place') : (busy ? 'Sending suggestion' : 'Send suggestion')}</button></div>
+      ${f.owner ? html`<label className="upload" htmlFor="a-cert">${I('upload')}<b>${f.cert || 'Add your certificate'}</b><span>${f.cert ? 'Tap to replace it' : 'Photo or PDF, optional'}</span>
+          <input id="a-cert" type="file" accept="image/*,.pdf" onChange=${(e) => set({ cert: e.target.files && e.target.files[0] ? e.target.files[0].name : '' })} /></label>
+        <label className="togglecard" htmlFor="a-visit"><span>Ask for a free visit<small>Our team checks your kitchen</small></span><${Toggle} id="a-visit" label="Ask for a free visit" checked=${f.visit} onChange=${() => set({ visit: !f.visit })} /></label>` : null}
+      <p className="note">${f.owner ? 'You start as Owner-declared. A checked certificate makes you Certified, and a passed visit makes you Checked by us.' : 'It shows as Community until 3 people confirm it with a check-in.'}</p>
+      <div className="btn-row"><button className="btn primary grow" type="submit" disabled=${busy}>${busy ? Spinner() : null}${busy ? 'Adding' : f.owner ? 'List my restaurant' : 'Add place'}</button></div>
     </form>
   </div>`;
 }
 
-function Profile({ s, d }) {
+function Profile({ s, d, onTour, onReset }) {
   const on = s.notif.on;
   return html`<div className="container page">
-    <div className="page-h"><p className="eyebrow">Demo user · ${s.city}</p><h1>Your profile</h1><p>We never ask your religion. Only these food choices are stored.</p></div>
+    <div className="page-h"><p className="eyebrow">${s.city}</p><h1>Your profile</h1><p>We never ask your religion. Only these food choices are stored.</p></div>
     <div className="profile-grid">
       <${ContribCard} s=${s} d=${d} />
       <div className="card">
@@ -3267,16 +3370,17 @@ function Profile({ s, d }) {
         <label className="togglecard" htmlFor="pf-alerts"><span>Alerts on this phone<small>Only for ${viewLabel(s.prefs)} places in ${s.city}</small></span><${Toggle} id="pf-alerts" label="Alerts on this phone" checked=${on} onChange=${() => d({ type: 'notifToggle' })} /></label>
         ${TOPICS.map(([k, label, sub]) => html`<label key=${k} className=${'togglecard' + (on ? '' : ' dim')} htmlFor=${'pf-' + k}><span>${label}<small>${sub}</small></span>
           <${Toggle} id=${'pf-' + k} label=${label} checked=${s.notif.topics[k]} disabled=${!on} onChange=${() => d({ type: 'notifTopic', key: k })} /></label>`)}
-        <p className="note">A few alerts a week at most. The live app uses your phone's notification permission.</p>
+        <p className="note">A few alerts a week at most.</p>
       </div>
       ${s.blocked.length ? html`<div className="card"><h2 className="card-h">Blocked people</h2>
         ${s.blocked.map((b) => html`<div key=${b} className="comm"><span className="comm-ic">${initials(b)}</span><span><b>${b}</b><small>Their posts are hidden from you</small></span><button className="follow" onClick=${() => d({ type: 'unblock', author: b })}>Unblock</button></div>`)}</div>` : null}
       <div className="card">
-        <h2 className="card-h">More in this demo</h2>
-        <button className="linkrow" onClick=${() => d({ type: 'role', role: 'owner' })}><span className="lr-ic">${I('store')}</span><span>List your restaurant<small>The restaurant owner's portal</small></span><span className="arr">${I('arrow')}</span></button>
-        <button className="linkrow" onClick=${() => d({ type: 'role', role: 'admin' })}><span className="lr-ic">${I('shield')}</span><span>Our team's review queue<small>Private in the live app</small></span><span className="arr">${I('arrow')}</span></button>
+        <h2 className="card-h">More</h2>
+        <button className="linkrow" onClick=${() => d({ type: 'go', screen: 'add' })}><span className="lr-ic">${I('store')}</span><span>Own a restaurant?<small>Add it with the + button, free</small></span><span className="arr">${I('arrow')}</span></button>
+        <button className="linkrow" onClick=${onTour}><span className="lr-ic">${I('compass')}</span><span>How TrustPlate works<small>A short guided tour</small></span><span className="arr">${I('arrow')}</span></button>
         <button className="linkrow" onClick=${() => d({ type: 'go', screen: 'support' })}><span className="lr-ic">${I('heart')}</span><span>Support TrustPlate<small>Optional; keeps the app free</small></span><span className="arr">${I('arrow')}</span></button>
         <button className="linkrow" onClick=${() => d({ type: 'go', screen: 'onboard' })}><span className="lr-ic">${I('sparkle')}</span><span>See the welcome screen again<small>The first-time setup</small></span><span className="arr">${I('arrow')}</span></button>
+        <button className="linkrow" onClick=${onReset}><span className="lr-ic">${I('reset')}</span><span>Start fresh<small>Clears what you added on this device</small></span><span className="arr">${I('arrow')}</span></button>
       </div>
     </div>
   </div>`;
@@ -3321,11 +3425,9 @@ function MobileTabs({ s, d }) {
 
 function Footer({ d }) {
   return html`<footer className="footer"><div className="container footer-inner">
-    <span><b>TrustPlate by Zestro System.</b> Free for diners and restaurants. Demo: every restaurant, certificate and review here is sample data. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
+    <span><b>TrustPlate by Zestro System.</b> Free for diners and restaurants. Preview version: the restaurants, certificates and reviews shown are samples. Food photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</span>
     <div className="footer-links">
       <button onClick=${() => d({ type: 'go', screen: 'add' })}>Add a place</button>
-      <button onClick=${() => d({ type: 'role', role: 'owner' })}>For restaurants</button>
-      <button onClick=${() => d({ type: 'role', role: 'admin' })}>Review queue</button>
       <button onClick=${() => d({ type: 'go', screen: 'support' })}>Support us</button>
     </div>
   </div></footer>`;
@@ -3340,11 +3442,11 @@ function CheckInSheet({ p, d, close }) {
   }, []);
   if (phase === 'locating') {
     return html`<div className="sbody"><div className="locating"><span className="pulse">${I('pin')}</span><h3>Checking you're at ${p.name}…</h3>
-      <p className="note">The live app compares your phone's location with the restaurant's. It never stores where you go.</p></div></div>`;
+      <p className="note">We never store where you go.</p></div></div>`;
   }
   return html`<div className="sbody">
     <div className="locating"><span className="done-ic">${I('check')}</span><h3>You're checked in</h3>
-      <p className="note">About 40 m from ${p.name} (demo location). Check-ins within 100 m count.</p></div>
+      <p className="note">Location check is simulated in this preview. At launch, check-ins count within 100 m.</p></div>
     <button className="btn primary block" onClick=${() => d({ type: 'sheet', sheet: { type: 'review', id: p.id } })}>Write a review</button>
     <button className="btn block" onClick=${close}>Done</button>
   </div>`;
@@ -3359,7 +3461,7 @@ function ReviewSheet({ p, s, d, close }) {
   const submit = () => {
     const confirmText = asked.filter((pr) => confirm[pr] !== undefined)
       .map((pr) => (confirm[pr] ? 'Confirmed ' : 'Did not match: ') + PREF_LABEL[pr].toLowerCase()).join(' · ');
-    d({ type: 'review', id: p.id, review: { name: 'You (demo)', stars, text: text.trim() || 'Good food, and it matched the listing.', confirm: confirmText, when: 'Just now' } });
+    d({ type: 'review', id: p.id, review: { name: 'You', stars, text: text.trim() || 'Good food, and it matched the listing.', confirm: confirmText, when: 'Just now' } });
     d({ type: 'toast', text: 'Review posted. Thank you!' });
     celebrate();
   };
@@ -3397,35 +3499,26 @@ function ReportSheet({ p, s, d, close }) {
   </form>`;
 }
 
-function AppList({ apps, onPick }) {
-  const row = (app) => html`<button key=${app.name} className="orow" onClick=${() => onPick(app)}>
-    <span className="o-logo">${app.logo}</span><span><b>${app.name}</b><small>${app.sub}</small></span>
-    <span className=${'app-badge ' + (app.on ? 'on' : 'off')}>${app.on ? 'Opens the app' : 'Opens website'}</span></button>`;
-  const on = apps.filter((a) => a.on);
-  const off = apps.filter((a) => !a.on);
-  return html`<div className="applist">
-    ${on.length ? html`<h4>On your phone</h4>` : null}${on.map(row)}
-    ${off.length ? html`<h4>Not installed</h4>` : null}${off.map(row)}
-  </div>`;
+function AppList({ apps, p }) {
+  return html`<div className="applist">${apps.map((app) => html`<button key=${app.name} className="orow" onClick=${() => openUrl(app.url(p))}>
+    <span className="o-logo">${app.logo}</span><span><b>${app.name}</b><small>${app.sub}</small></span><span className="arr">${I('arrow')}</span></button>`)}</div>`;
 }
 
 function OrderSheet({ p, d, close }) {
-  const pick = (app) => { close(); d({ type: 'toast', text: appMsg(app, p.name) }); };
   return html`<div className="sbody">
     <h3>Order from ${p.name}</h3>
     <p className="note">We don't deliver. We open this restaurant in the delivery app on your phone, or on its website.</p>
-    <${AppList} apps=${ORDER_APPS} onPick=${pick} />
+    <${AppList} apps=${ORDER_APPS} p=${p} />
     <p className="note">${APPS_NOTE}</p>
     <button className="btn block" onClick=${close}>Cancel</button>
   </div>`;
 }
 
 function DirectionsSheet({ p, d, close }) {
-  const pick = (app) => { close(); d({ type: 'toast', text: appMsg(app, 'directions to ' + p.name) }); };
   return html`<div className="sbody">
     <h3>Directions to ${p.name}</h3>
     <p className="note">${p.area}, ${p.city} · ${p.dist.toFixed(1)} km away</p>
-    <${AppList} apps=${MAP_APPS} onPick=${pick} />
+    <${AppList} apps=${MAP_APPS} p=${p} />
     <p className="note">${APPS_NOTE}</p>
     <button className="btn block" onClick=${close}>Cancel</button>
   </div>`;
@@ -3474,7 +3567,7 @@ function AlertsSheet({ s, d }) {
     <p className="note">Only for ${viewLabel(s.prefs)} places in ${s.city}. A few a week at most, never spam.</p>
     ${TOPICS.map(([k, label, sub]) => html`<label key=${k} className="togglecard" htmlFor=${'al-' + k}><span>${label}<small>${sub}</small></span>
       <${Toggle} id=${'al-' + k} label=${label} checked=${topics[k]} onChange=${() => setTopics({ ...topics, [k]: !topics[k] })} /></label>`)}
-    <button className="btn primary block" onClick=${() => { d({ type: 'notifOn', topics }); d({ type: 'toast', text: 'Alerts on. In the live app your phone now asks for permission.' }); }}>Turn on alerts</button>
+    <button className="btn primary block" onClick=${() => { d({ type: 'notifOn', topics }); d({ type: 'toast', text: 'Alerts on for your view.' }); }}>Turn on alerts</button>
     <button className="btn block" onClick=${() => d({ type: 'notifLater' })}>Not now</button>
   </div>`;
 }
@@ -3542,7 +3635,7 @@ function ComposeSheet({ s, d, sheet }) {
             <div className="btn-row"><button className="btn sm" disabled=${!agree} onClick=${() => post('Held automatically: ' + check.title.replace(/\.$/, '').toLowerCase())}>Send to our team for review</button></div></div>`
         : html`<button className="btn primary block" disabled=${!text.trim() || !agree || busy} onClick=${run(() => post(null))}>${busy ? Spinner() : null}${kind === 'question' ? (busy ? 'Asking' : 'Ask') : (busy ? 'Posting' : 'Post')}</button>`}
     ${s.rulesAccepted ? null : html`<label className="checkrow" htmlFor="c-agree"><input id="c-agree" type="checkbox" checked=${agree} onChange=${() => setAgree(!agree)} />I agree to the community rules: food only, be kind, nothing illegal or hurtful.</label>`}
-    <p className="note">In the live app you can post after your first check-in. Every post can be reported, and you can block anyone.</p>
+    <p className="note">Every post can be reported, and you can block anyone.</p>
   </div>`;
 }
 
@@ -3591,7 +3684,7 @@ function SupportSheet({ d, sheet, close }) {
   const pay = () => {
     celebrate(true);
     d({ type: 'support', amount: n, monthly, showName });
-    d({ type: 'toast', text: 'Demo only: the live app opens Razorpay here for UPI or card. No money moved.' });
+    d({ type: 'toast', text: 'Preview only: no money was taken.' });
   };
   return html`<div className="sbody">
     <span className="sheet-ic">${I('heartFill')}</span>
@@ -3606,7 +3699,7 @@ function SupportSheet({ d, sheet, close }) {
     <label className="field" htmlFor="sup-amt">Or your own amount (rupees)<input id="sup-amt" type="number" inputMode="numeric" min="10" step="1" value=${amount} onChange=${(e) => setAmount(e.target.value)} /></label>
     <label className="checkrow" htmlFor="sup-name"><input id="sup-name" type="checkbox" checked=${showName} onChange=${() => setShowName(!showName)} />Show my name on the supporters list</label>
     <button className="btn primary block" disabled=${n < 10 || busy} onClick=${run(pay)}>${busy ? Spinner() : null}${busy ? 'Opening payment' : n >= 10 ? 'Continue to pay ₹' + n.toLocaleString('en-IN') + (monthly ? ' a month' : '') : 'Enter at least ₹10'}</button>
-    <p className="note">Demo: no payment happens here. The live app uses Razorpay (UPI, cards, net banking), and monthly plans can be cancelled anytime. Support never changes any trust level or ranking.</p>
+    <p className="note">Preview: no payment is taken yet. Monthly plans can be cancelled anytime. Support never changes any trust level or ranking.</p>
     <button className="btn block" onClick=${close}>Not now</button>
   </div>`;
 }
@@ -3836,7 +3929,7 @@ function AdminPage({ s, d }) {
 /* ---------- Guided tour: one linear walk through the whole product ---------- */
 const PLACE_NOOR = { type: 'go', role: 'diner', screen: 'place', placeId: 'auto' };
 const GUIDE_ALL = [
-  { c: 'Welcome', t: 'Welcome to TrustPlate', b: 'A two-minute walk through the app, one screen at a time. Everything here is sample data. Use Next and Back, or tap around: the guide waits for you.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
+  { c: 'Welcome', t: 'Welcome to TrustPlate', b: 'A two-minute walk through the app, one screen at a time. The restaurants are samples. Use Next and Back, or tap around: the guide waits for you.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
   { c: 'Diner', t: 'Choose your view', b: 'When the app opens it asks what you are looking for: veg (pure veg, Jain, vegan) or non-veg (halal, not halal), one or more. We never ask your religion.', try: 'pick one or more, then save.', acts: [{ type: 'go', role: 'diner', screen: 'explore', sheet: { type: 'prefs', launch: true } }], target: ['.sheet .prefcards'] },
   { c: 'Diner', t: 'Your view stays fixed', b: 'It stays the same until you change it here or in your profile, so halal never mixes with other views by a stray tap.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.hero .yourview', '.mobile-prefs .yourview'] },
   { c: 'Diner', t: 'Most trusted first', b: 'Every card shows the trust level for your view: Certified, Checked by us, Owner-declared or Community. The most trusted come first, then the nearest.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }], target: ['.grid .pcard'] },
@@ -3854,15 +3947,11 @@ const GUIDE_ALL = [
   { c: 'Community', t: 'Problems go to Report', b: 'If a post accuses a restaurant, the app stops it and points to Report, so our team checks the facts with the restaurant first.', acts: [{ type: 'go', role: 'diner', screen: 'community', sheet: { type: 'compose', preset: { kind: 'tip', text: 'auto-accuse', placeId: 'auto' } } }], target: ['.sheet .warnbox'] },
   { c: 'Community', t: 'Badges, leaderboards and challenges', b: 'Contributors earn points only when our checks confirm their work. Monthly leaderboards per city and view, community challenges, and rewards like partner offers and tasting invites. No cash prizes or lucky draws.', try: 'join a challenge.', acts: [{ type: 'go', role: 'diner', screen: 'community', commTab: 'leaders' }], target: ['.leaders'] },
   { c: 'Community', t: 'Your contributor profile', b: 'Points, level, stats and badges. A wrong addition costs points, so mapping fast never beats mapping right.', acts: [{ type: 'go', role: 'diner', screen: 'profile' }], target: ['.contrib'] },
-  { c: 'Community', t: 'Add a place', b: 'Community moderators add places that go live at once as Community-reported. Other people’s suggestions need 3 check-in confirmations, and confirmed places earn 20 points.', acts: [{ type: 'go', role: 'diner', screen: 'add' }], target: ['.main form.card'] },
-  { c: 'Restaurant owner', t: 'List for free', b: 'Owners list for free: name, area, what they serve and food facts. In the live app they sign in with a phone code first.', acts: [{ type: 'go', role: 'owner', ownerStep: 1 }], target: ['.ocard'] },
-  { c: 'Restaurant owner', t: 'Add proof', b: 'Upload a certificate to become Certified, or book our free visit to become Checked by us.', acts: [{ type: 'go', role: 'owner', ownerStep: 3 }], target: ['.upload'] },
-  { c: 'Restaurant owner', t: 'Track the status', b: 'We submitted a sample listing for you. It goes live as Owner-declared once our team approves it, then rises to Certified or Checked by us.', acts: [{ type: 'ownerTrack' }], target: ['.timeline'] },
-  { c: 'Our team', t: 'The private review queue', b: 'Certificates, visits, reports, reported posts and new listings. Approve one and the app updates at once, and diners with alerts are notified.', try: 'approve the sample listing, then press Back.', acts: [{ type: 'role', role: 'admin' }], target: ['.qgrid'] },
-  { c: 'Support', t: 'Free, kept running by supporters', b: 'Every feature is free for diners and restaurants. Anyone who wants to can support it monthly or once, and support never changes a trust level or ranking.', try: 'pick a plan; no money moves in the demo.', acts: [{ type: 'go', role: 'diner', screen: 'support' }], target: ['.support-tiers'] },
+  { c: 'Community', t: 'Add a place', b: 'One + button for everyone. Foodies add places they know, and 3 check-ins confirm them. Owners add their own restaurant free, with a certificate or a free visit to raise their trust level.', acts: [{ type: 'go', role: 'diner', screen: 'add' }], target: ['.main form.card'] },
+  { c: 'Support', t: 'Free, kept running by supporters', b: 'Every feature is free for diners and restaurants. Anyone who wants to can support it monthly or once, and support never changes a trust level or ranking.', try: 'pick a plan; no money is taken in this preview.', acts: [{ type: 'go', role: 'diner', screen: 'support' }], target: ['.support-tiers'] },
   { ads: true, c: 'Support', t: 'Support for free: watch an ad', b: 'People who cannot pay can watch one short ad, only when they choose, up to 5 a day. Ads never appear on trust details, and alcohol, betting, dating, religion and politics ads are blocked.', acts: [{ type: 'go', role: 'diner', screen: 'support', sheet: { type: 'ad' } }], target: ['.sheet'] },
   { ads: true, c: 'Support', t: 'A sponsored place, once a day', b: 'At most once a day the app may open with a sponsored place that matches your view. Skip it anytime; paying never changes a trust level.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }, { type: 'sponsorShow' }], target: ['.sponsor'] },
-  { c: 'Done', t: "That's TrustPlate", b: 'Explore on your own, or open All steps to jump anywhere. Reset puts the sample data back.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
+  { c: 'Done', t: "That's TrustPlate", b: 'Explore on your own, or open All steps to jump anywhere. Start fresh in your profile clears what you added.', acts: [{ type: 'go', role: 'diner', screen: 'explore' }] },
 ];
 const GUIDE = GUIDE_ALL.filter((g) => ADS || !g.ads);
 const GUIDE_BRIEF = GUIDE.map((g) => ({ c: g.c, t: g.t }));
@@ -3965,7 +4054,7 @@ function Tour({ guide, onPick, onClose }) {
     <div className="tour-scrim" onClick=${onClose}></div>
     <aside className="tour" role="dialog" aria-modal="true" aria-label="How TrustPlate works" tabIndex="-1" ref=${panelRef}>
       <div className="tour-h">
-        <div><h2>How TrustPlate works</h2><p>Follow the guided tour step by step, or tap any step to jump there. The "View as" switch is only in this demo: in the live app, restaurant owners sign in to their own portal, and our team's panel is private.</p></div>
+        <div><h2>How TrustPlate works</h2><p>Follow the guided tour step by step, or tap any step to jump there.</p></div>
         <button className="iconbtn" onClick=${onClose} aria-label="Close">${I('x')}</button>
       </div>
       <button className="btn primary block" onClick=${() => onPick(guide === null ? 0 : guide)}>${I('sparkle')}${guide === null ? 'Start the guided tour' : 'Continue the guided tour'}</button>
@@ -3988,7 +4077,7 @@ function App() {
   const [s, d] = useReducer(reducer, null, () => initialState(true));
   const [drawer, setDrawer] = useState(false);
   const [guide, setGuide] = useState(null);
-  useEffect(() => { persist(s); }, [s.prefs, s.strict, s.city, s.onboarded, s.saved, s.askOnOpen, s.notif, s.following, s.blocked, s.rulesAccepted, s.me, s.joined, s.support, s.sponsorAt]);
+  useEffect(() => { persist(s); }, [s.prefs, s.strict, s.city, s.onboarded, s.saved, s.askOnOpen, s.notif, s.following, s.blocked, s.rulesAccepted, s.me, s.joined, s.support, s.sponsorAt, s.places, s.posts, s.qa, s.lists, s.helpful, s.savedLists, s.checkedIn]);
   useEffect(() => {
     if (!s.toasts.length) return undefined;
     const t = setTimeout(() => d({ type: 'untoast', id: s.toasts[0].id }), 3400);
@@ -4018,7 +4107,7 @@ function App() {
     try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
     setGuide(null);
     d({ type: 'reset' });
-    d({ type: 'toast', text: 'Demo reset to its sample data.' });
+    d({ type: 'toast', text: 'Cleared. You are starting fresh.' });
   };
   // Phone preview: the surrounding frame starts the guide or switches role, and gets the current state back.
   useEffect(() => {
@@ -4049,7 +4138,7 @@ function App() {
   else if (s.screen === 'map') body = html`<${MapView} s=${s} d=${d} />`;
   else if (s.screen === 'saved') body = html`<${Saved} s=${s} d=${d} />`;
   else if (s.screen === 'add') body = html`<${AddPlace} key=${'add-' + s.city + s.prefs[0]} s=${s} d=${d} />`;
-  else if (s.screen === 'profile') body = html`<${Profile} s=${s} d=${d} />`;
+  else if (s.screen === 'profile') body = html`<${Profile} s=${s} d=${d} onTour=${() => setDrawer(true)} onReset=${resetDemo} />`;
   else if (s.screen === 'community') body = html`<${Community} s=${s} d=${d} />`;
   else if (s.screen === 'support') body = html`<${Support} s=${s} d=${d} />`;
   else body = html`<${Explore} s=${s} d=${d} />`;
@@ -4059,7 +4148,6 @@ function App() {
   const showFooter = !EMBED && !(diner && (s.screen === 'map' || s.screen === 'onboard'));
   const cls = 'app' + (diner ? ' scr-' + s.screen : '') + (showTabs ? ' with-tabs' : '') + (showBar ? ' with-bar' : '') + (EMBED ? ' embed' : '') + (guide !== null ? ' guiding' : '');
   return html`<div className=${cls}>
-    ${EMBED ? null : html`<${DemoBar} s=${s} d=${d} onGuide=${() => startGuide(guide === null ? 0 : guide)} onTour=${() => setDrawer(true)} onReset=${resetDemo} />`}
     <${TopNav} s=${s} d=${d} />
     <main className="main">${body}</main>
     ${showFooter ? html`<${Footer} d=${d} />` : null}
@@ -4076,6 +4164,7 @@ function App() {
 
 ReactDOM.createRoot(document.getElementById('root')).render(html`<${App} />`);
 setupRipples();
+if ('serviceWorker' in navigator && window.location.protocol === 'https:' && !EMBED) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>

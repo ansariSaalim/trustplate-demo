@@ -160,7 +160,6 @@ function render() {
   actions.length = 0;
   const act = (a) => actions.push(a) - 1;
   const g = state.guide;
-  const roles = ROLES.map(([id, label]) => '<button data-a="' + act({ type: 'role', role: id }) + '" aria-pressed="' + (state.role === id) + '">' + esc(label) + '</button>').join('');
   const chapters = [];
   state.steps.forEach((st, i) => {
     let ch = chapters[chapters.length - 1];
@@ -177,9 +176,8 @@ function render() {
     '<div class="brand"><span class="logo-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/></svg></span><div><b>Trust<span>Plate</span></b><small>by Zestro System · phone preview, sample data</small></div></div>' +
     '<p class="lead">The TrustPlate app at phone size: the same app as the <a href="' + esc(WEB_LINK) + '" target="_blank" rel="noopener">web version</a>. The guided tour walks through every screen with Next and Back, inside the phone.</p>' +
     '<section class="box"><h2 class="box-h">Guided tour' + (g === null ? '' : ' <span class="tag">Step ' + (g + 1) + ' of ' + state.steps.length + '</span>') + '</h2>' + tour + '</section>' +
-    '<section class="box"><h2 class="box-h">View as <span class="tag">Demo only</span></h2><div class="seg" role="group" aria-label="View as (demo only)">' + roles + '</div>' +
-    '<p class="small">The live app has no switch: restaurant owners sign in to their own portal, and our team\'s panel is private, behind staff accounts and two-step sign-in.</p>' +
-    '<button class="reset" data-a="' + act({ type: 'reset' }) + '">Reset demo</button></section>' +
+    '<section class="box">' +
+    '<button class="reset" data-a="' + act({ type: 'reset' }) + '">Start fresh</button></section>' +
     (steps || '<p class="small">Loading the steps…</p>') +
     '<section class="box"><h2 class="box-h">Trust levels, strongest first</h2>' + levels + '</section>';
 }

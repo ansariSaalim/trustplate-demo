@@ -5,7 +5,7 @@ A clickable prototype of TrustPlate. It helps people find restaurants that match
 - Web app (laptop, tablet, phone): https://ansarisaalim.github.io/trustplate-demo/
 - Phone app preview: https://ansarisaalim.github.io/trustplate-demo/phone/
 
-Use "View as" at the top to switch between a diner, a restaurant owner and our team. Use "How it works" for a guided tour.
+Foodies and restaurant owners add places with the same + button. The guided tour is in the profile.
 
 **Every restaurant, certificate and review here is made-up sample data.** It is a front-end prototype only: nothing is saved to a server.
 
