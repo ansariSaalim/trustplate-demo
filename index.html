@@ -964,7 +964,6 @@ html.embed::-webkit-scrollbar { display: none; }
 .support-strip.bottom { margin-top: 22px; }
 .main:has(> .mapview) { padding-bottom: 0 !important; }
 @media (max-width: 860px) { .support-strip.top { display: none; } }
-@media (min-width: 861px) { .support-strip.bottom { display: none; } }
 .ad-card { margin-bottom: 24px; }
 .ad-card-top { display: flex; gap: 12px; align-items: flex-start; }
 .ad-card .btn { justify-self: start; }
@@ -1096,6 +1095,84 @@ body.locked { overflow: hidden; }
 .boot-body { max-width: 1260px; margin: 0 auto; padding: 32px clamp(16px, 4vw, 40px); }
 .boot-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
 .boot-card { height: 260px; border-radius: 22px; }
+
+/* ---------- Design refresh: proof on every card, trust ladder, app-style phone screens ---------- */
+.lv-certified { --lv: var(--lv-certified); --lv-s: var(--lv-certified-soft); --lv-i: var(--lv-certified-ink); }
+.lv-checked { --lv: var(--lv-checked); --lv-s: var(--lv-checked-soft); --lv-i: var(--lv-checked-ink); }
+.lv-owner { --lv: var(--lv-owner); --lv-s: var(--lv-owner-soft); --lv-i: var(--lv-owner-ink); }
+.lv-community { --lv: var(--lv-community); --lv-s: var(--lv-community-soft); --lv-i: var(--lv-community-ink); }
+.proof { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 11px 14px; background: var(--lv-s); color: var(--lv-i); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.tmeter { display: inline-flex; align-items: flex-end; gap: 3px; flex: none; }
+.tmeter i { width: 5px; border-radius: 2px; background: currentColor; opacity: 0.22; }
+.tmeter i:nth-child(1) { height: 7px; } .tmeter i:nth-child(2) { height: 10px; } .tmeter i:nth-child(3) { height: 13px; } .tmeter i:nth-child(4) { height: 16px; }
+.tmeter i.on { opacity: 1; }
+.popen { margin-left: 6px; white-space: nowrap; }
+.photo-card .pline { row-gap: 0; }
+.ladder { border-radius: 20px; padding: 16px; background: var(--lv); color: var(--on-level); display: grid; gap: 16px; }
+.ladder-h { display: flex; align-items: center; gap: 12px; }
+.ladder-ic { width: 46px; height: 46px; border-radius: 15px; background: rgba(255, 255, 255, 0.2); display: grid; place-items: center; flex: none; }
+.ladder-ic .ic { width: 25px; height: 25px; }
+.ladder-h b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
+.ladder-h span > small { display: block; font-size: 13px; opacity: 0.92; margin-top: 2px; }
+.ladder-n { margin-left: auto; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+.ladder-n > small { display: inline !important; font-size: 15px !important; opacity: 0.8; }
+.ladder-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ladder-steps li { font-size: 12px; font-weight: 600; opacity: 0.8; display: grid; gap: 7px; }
+.ladder-steps li i { height: 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.28); }
+.ladder-steps li.on i { background: #ffffff; }
+.ladder-steps li.now { opacity: 1; font-weight: 800; }
+.empty-art { width: 120px; height: 104px; border-radius: 28px; display: grid; place-items: center; margin-bottom: 6px; transform: rotate(-4deg); }
+.empty-art svg { width: 106px; height: 80px; position: relative; z-index: 1; }
+.float-tag { position: absolute; right: 41%; top: 22px; z-index: 3; display: inline-flex; align-items: center; gap: 7px; background: #ffffff; color: #1a2fa8; font-weight: 800; font-size: 14px; padding: 10px 15px 10px 11px; border-radius: 999px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25); }
+.float-tag .ic { width: 18px; height: 18px; }
+.hero-inner { padding-block: 32px 38px; }
+.sub-for { margin-left: auto; }
+.placetop { display: none; }
+.photo-card .pimg { aspect-ratio: 16 / 10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .demobar { background: #1b2132; color: #eef1f8; } :root:not([data-theme="light"]) .dseg { background: rgba(255, 255, 255, 0.12); } :root:not([data-theme="light"]) .dseg button[aria-pressed="true"] { background: #eef1f8; color: #10141f; } :root:not([data-theme="light"]) .dbtn:not(.dbtn-hi) { border-color: rgba(255, 255, 255, 0.3); } }
+@media (max-width: 860px) {
+  /* the home header is cobalt and flows into the view bar */
+  .scr-explore .topnav { background: var(--brand-fill); border-bottom-color: transparent; color: #ffffff; }
+  .scr-explore .loc-ic { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+  .scr-explore .loc-txt small { color: rgba(255, 255, 255, 0.86); }
+  .scr-explore .searchbar { background: var(--app); border-color: transparent; }
+  .scr-explore .bell, .scr-explore .support-btn { background: rgba(255, 255, 255, 0.18); border-color: transparent; color: #ffffff; }
+  .scr-explore .bell-dot { border-color: var(--brand-fill); }
+  /* the search row stays only where you browse */
+  .scr-saved .searchbar, .scr-add .searchbar, .scr-profile .searchbar, .scr-support .searchbar, .scr-community .searchbar, .scr-onboard .searchbar { display: none; }
+  .scr-saved .nav-inner, .scr-add .nav-inner, .scr-profile .nav-inner, .scr-support .nav-inner, .scr-community .nav-inner, .scr-onboard .nav-inner { grid-template-areas: "loc actions"; }
+  .scr-saved, .scr-add, .scr-profile, .scr-support, .scr-community, .scr-onboard { --nav-h: 63px; }
+  .page { padding-top: 22px; }
+  /* restaurant page: photo to the top, slim bar on scroll */
+  .scr-place .topnav, .scr-place .crumbs { display: none; }
+  .scr-place .place { padding-top: 0; }
+  .scr-place .place-hero, .scr-place .sk-hero { height: 290px; }
+  .placetop { position: fixed; top: 0; left: 0; right: 0; z-index: 55; display: flex; align-items: center; gap: 12px; padding: calc(8px + env(safe-area-inset-top, 0px)) 14px 8px; background: var(--app); border-bottom: 1px solid var(--line); animation: drop 0.2s ease; }
+  .placetop b { flex: 1; min-width: 0; font-size: 16.5px; font-weight: 800; letter-spacing: -0.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .placetop .iconbtn { border-color: transparent; background: var(--app-2); }
+  .placetop .iconbtn.on { color: #e5484d; }
+  .app:not(.embed).with-tabs .main { padding-bottom: 0; }
+  .footer-links { display: none; }
+  .footer-inner { padding-block: 18px; font-size: 12.5px; }
+}
+@media (max-width: 480px) { .ladder { padding: 14px; } .ladder-steps li { font-size: 11px; } .ladder-ic { width: 40px; height: 40px; } .ladder-h { gap: 10px; } .ladder-h b { font-size: 17px; } .ladder-h span > small { font-size: 12.5px; } }
+@keyframes drop { from { transform: translateY(-100%); } to { transform: none; } }
+@media (min-width: 641px) and (max-width: 860px) { .scr-explore .hero { display: none; } .mobile-prefs { display: block; } }
+@media (max-width: 860px) {
+  .scr-explore .mobile-prefs { margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter) 18px; background: linear-gradient(180deg, var(--brand-fill), var(--brand-2)); border-radius: 0 0 28px 28px; }
+  .mobile-prefs .yourview.onbrand { margin-top: 0; width: 100%; }
+  .mobile-prefs .yv-change { margin-left: auto; }
+  .scr-explore .carousel { margin-top: 18px; }
+  .scr-explore .banner { min-height: 128px; padding: 15px 16px; }
+  .cats-sec { margin-top: 20px; }
+  .scr-explore .browse { margin-top: 18px; }
+  .results-h .seg { display: none; }
+}
+@media (max-width: 760px) {
+  .prefcards .pc:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: 42% minmax(0, 1fr); column-gap: 14px; align-content: center; }
+  .prefcards .pc:last-child:nth-child(odd) .pc-img { grid-row: 1 / span 2; margin-bottom: 0; }
+  .prefcards .pc:last-child:nth-child(odd) b { align-self: end; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -1966,6 +2043,30 @@ function VegMark({ veg }) {
 function openText(p) {
   return p.open ? html`<span className="okt">Open till ${p.openTill}</span>` : html`<span className="badt">Closed · opens ${p.opens}</span>`;
 }
+// Trust meter: four bars, one per level, so strength reads at a glance.
+function TrustMeter({ level }) {
+  const L = LEVELS[level];
+  return html`<span className=${'tmeter lv-' + level} role="img" aria-label=${'Trust level ' + L.rank + ' of 4'}>${[1, 2, 3, 4].map((n) => html`<i key=${n} className=${n <= L.rank ? 'on' : ''}></i>`)}</span>`;
+}
+// The proof behind a level, in a few words.
+function proofText(info) {
+  if (info.level === 'certified') return info.validUntil ? 'Certificate valid till ' + info.validUntil : 'Certificate checked';
+  if (info.level === 'checked') return info.visited ? 'Our team visited on ' + info.visited : 'Visited by our team';
+  if (info.level === 'owner') return 'Owner says so, not checked yet';
+  return info.confirmations ? 'Confirmed by ' + info.confirmations + ' check-ins' : 'Added by the community';
+}
+function TrustProof({ info }) {
+  return html`<div className=${'proof lv-' + info.level}><${TrustMeter} level=${info.level} /><span>${proofText(info)}</span></div>`;
+}
+const LADDER = ['community', 'owner', 'checked', 'certified'];
+const LADDER_SHORT = { community: 'Community', owner: 'Owner', checked: 'Checked', certified: 'Certified' };
+function TrustLadder({ pref, info }) {
+  const L = LEVELS[info.level];
+  return html`<div className=${'ladder lv-' + info.level}>
+    <div className="ladder-h"><span className="ladder-ic">${I(L.icon)}</span><span><b>${PREF_LABEL[pref]} · ${L.label}</b><small>${proofText(info)}</small></span><span className="ladder-n">${L.rank}<small>/4</small></span></div>
+    <ol className="ladder-steps" aria-label=${'Trust level ' + L.rank + ' of 4'}>${LADDER.map((k) => html`<li key=${k} className=${(LEVELS[k].rank <= L.rank ? 'on' : '') + (k === info.level ? ' now' : '')}><i></i>${LADDER_SHORT[k]}</li>`)}</ol>
+  </div>`;
+}
 /* ---------- Food photos ---------- */
 // Free photos from Unsplash (Unsplash License). Veg places only ever get veg dishes; meat dishes are chicken.
 const PHOTOS = {
@@ -2111,8 +2212,8 @@ function PostSkeleton() {
   </div>`;
 }
 
-function Empty({ title, text, action }) {
-  return html`<div className="empty"><b>${title}</b><span>${text}</span>${action || null}</div>`;
+function Empty({ title, text, action, dish }) {
+  return html`<div className="empty">${dish ? html`<span className=${'empty-art dishbg d-' + dish} aria-hidden="true">${Dish(dish)}</span>` : null}<b>${title}</b><span>${text}</span>${action || null}</div>`;
 }
 function Toggle({ id, checked, onChange, label, disabled }) {
   return html`<span className="switch-ui"><input id=${id} type="checkbox" role="switch" aria-label=${label} checked=${checked} disabled=${!!disabled} onChange=${onChange} /><span></span></span>`;
@@ -2162,13 +2263,13 @@ function PlaceCard({ p, s, d, prefs, preview }) {
       </div>
     </div>
     <div className="pbody">
-      <div className="pline">${I('pin')}${p.dist.toFixed(1)} km · ${p.area}</div>
-      <div className="pline">${openText(p)}</div>
+      <div className="pline">${I('pin')}${p.dist.toFixed(1)} km · ${p.area}<span className="popen">${openText(p)}</span></div>
       <div className="ptags">
         ${others.map((pr) => html`<${TrustPill} key=${pr} pref=${pr} level=${p.levels[pr].level} />`)}
         ${tagList(p, ps).slice(0, 2).map(([label, cls]) => html`<span key=${label} className=${'ptag ' + cls}>${label}</span>`)}
       </div>
     </div>
+    <${TrustProof} info=${p.levels[top]} />
   </article>`;
 }
 
@@ -2246,7 +2347,6 @@ function TopNav({ s, d }) {
         ${link('map', 'Map', 'map')}
         ${link('community', 'Community', 'chat')}
         ${link('saved', 'Saved', 'bookmark')}
-        <button className="sub-link sub-support" aria-current=${cur === 'support' ? 'page' : undefined} onClick=${() => d({ type: 'go', screen: 'support' })}>${I('heart')}Support us</button>
         <button className="sub-link sub-for" onClick=${() => d({ type: 'role', role: 'owner' })}>${I('store')}For restaurants</button>
       </div>
     </nav>
@@ -2314,14 +2414,15 @@ function Explore({ s, d }) {
           <${YourView} s=${s} d=${d} tone="onbrand" />
         </div>
         <div className="hero-art" aria-hidden="true">
-          <span className="float f1 dishbg d-biryani">${Dish('biryani')}</span>
-          <span className="float f2 dishbg d-thali">${Dish('thali')}</span>
-          <span className="float f3 dishbg d-bowl">${Dish('bowl')}</span>
+          <span className="float f1 dishbg d-biryani">${Dish('biryani')}<${Photo} dish="biryani" id="hero" sizes="240px" eager=${true} /></span>
+          <span className="float f2 dishbg d-thali">${Dish('thali')}<${Photo} dish="thali" id="hero" sizes="240px" eager=${true} /></span>
+          <span className="float f3 dishbg d-bowl">${Dish('bowl')}<${Photo} dish="bowl" id="hero" sizes="240px" eager=${true} /></span>
+          <span className="float-tag">${I('shield')}Certificate checked</span>
         </div>
       </div>
     </section>
     <div className="container">
-      <div className="mobile-prefs"><${YourView} s=${s} d=${d} /></div>
+      <div className="mobile-prefs"><${YourView} s=${s} d=${d} tone="onbrand" /></div>
       <${Carousel} className="banners" items=${[
         certCount
           ? html`<${Banner} tone="b-brand" dish=${viewDish} title="Certified near you" sub=${certCount + (certCount === 1 ? ' place' : ' places') + ' for ' + view + ', certificates checked'} cta="Show me" onClick=${() => d({ type: 'banner', id: 'certified' })} />`
@@ -2329,7 +2430,6 @@ function Explore({ s, d }) {
         alertsBanner,
         html`<${Banner} tone="b-coral" dish=${isNonVeg(s.prefs) ? 'roll' : 'dosa'} title="Know a great place?" sub="Add it for your community" cta="Add a place" onClick=${() => d({ type: 'go', screen: 'add' })} />`,
       ]} />
-      ${s.support.stripHidden ? null : html`<${SupportStrip} s=${s} d=${d} />`}
       <section className="cats-sec" aria-labelledby="h-cats">
         <h2 className="sec-title" id="h-cats">What's on your mind?</h2>
         <div className="cats" role="group" aria-label="Dishes">
@@ -2546,6 +2646,7 @@ function Place({ s, d }) {
         </header>
         <section className="pblock" aria-labelledby="h-trust">
           <h2 className="pblock-h" id="h-trust">${I('shield')}Why you can trust this</h2>
+          <${TrustLadder} pref=${order[0]} info=${p.levels[order[0]]} />
           <div className="trust-grid">${order.map((pr) => html`<${TrustCard} key=${pr} pref=${pr} info=${p.levels[pr]} active=${s.prefs.includes(pr)} />`)}</div>
         </section>
         <section className="pblock" aria-labelledby="h-facts">
@@ -2595,6 +2696,26 @@ function Place({ s, d }) {
         </div>
       </aside>
     </div>
+  </div>`;
+}
+
+// On phones the restaurant page is full-bleed; this slim bar slides in once the photo scrolls away.
+function PlaceTop({ s, d }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > 280);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  const p = s.places.find((x) => x.id === s.placeId);
+  if (!show || !p || p.hidden) return null;
+  const saved = s.saved.includes(p.id);
+  return html`<div className="placetop">
+    <button className="iconbtn" aria-label="Back" onClick=${() => d({ type: 'back' })}>${I('back')}</button>
+    <b>${p.name}</b>
+    <button className=${'iconbtn' + (saved ? ' on' : '')} aria-pressed=${saved} aria-label=${saved ? 'Remove from saved' : 'Save'}
+      onClick=${() => { d({ type: 'save', id: p.id }); d({ type: 'toast', text: saved ? 'Removed from saved' : 'Saved to your list' }); }}>${I(saved ? 'heartFill' : 'heart')}</button>
   </div>`;
 }
 
@@ -2942,8 +3063,8 @@ function Saved({ s, d }) {
     <div className="grid">
       ${list.length
         ? list.map((p) => html`<${PlaceCard} key=${p.id} p=${p} s=${s} d=${d} prefs=${Object.keys(p.levels)} />`)
-        : html`<${Empty} title="Nothing saved yet" text="Places you save show up here, ready for next time."
-            action=${html`<button className="btn outline sm" onClick=${() => d({ type: 'go', screen: 'explore' })}>Browse places</button>`} />`}
+        : html`<${Empty} dish="thali" title="Nothing saved yet" text="Places you save show up here, ready for next time."
+            action=${html`<button className="btn primary sm" onClick=${() => d({ type: 'go', screen: 'explore' })}>Browse places</button>`} />`}
     </div>
   </div>`;
 }
@@ -3802,13 +3923,14 @@ function App() {
   const showTabs = diner && s.screen !== 'onboard' && s.screen !== 'place';
   const showBar = diner && s.screen === 'place';
   const showFooter = !EMBED && !(diner && (s.screen === 'map' || s.screen === 'onboard'));
-  const cls = 'app' + (showTabs ? ' with-tabs' : '') + (showBar ? ' with-bar' : '') + (EMBED ? ' embed' : '') + (guide !== null ? ' guiding' : '');
+  const cls = 'app' + (diner ? ' scr-' + s.screen : '') + (showTabs ? ' with-tabs' : '') + (showBar ? ' with-bar' : '') + (EMBED ? ' embed' : '') + (guide !== null ? ' guiding' : '');
   return html`<div className=${cls}>
     ${EMBED ? null : html`<${DemoBar} s=${s} d=${d} onGuide=${() => startGuide(guide === null ? 0 : guide)} onTour=${() => setDrawer(true)} onReset=${resetDemo} />`}
     <${TopNav} s=${s} d=${d} />
     <main className="main">${body}</main>
     ${showFooter ? html`<${Footer} d=${d} />` : null}
     ${showTabs ? html`<${MobileTabs} s=${s} d=${d} />` : null}
+    ${showBar ? html`<${PlaceTop} s=${s} d=${d} />` : null}
     ${showBar ? html`<${PlaceBar} s=${s} d=${d} />` : null}
     ${s.sponsor ? html`<${SponsorSplash} s=${s} d=${d} />` : null}
     <${Sheets} s=${s} d=${d} />
